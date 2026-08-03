@@ -4,18 +4,18 @@ export default function TermsPage() {
 
      <section className="max-w-4xl mx-auto text-center py-4">
 
-          <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 mb-2">
-          
-          <span className="text-xs font-semibold tracking-[0.15em] text-primary uppercase">
-            Terms & Conditions
-          </span>
-        </div>
+          <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 mb-3">
+    <span className="text-xs font-semibold tracking-[0.15em] text-primary uppercase">
+      Terms & Conditions
+    </span>
+  </div>
 
-       <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-[#173d31] leading-tight mb-1">
+
+   <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-[#173d31] leading-tight mb-3">
           Terms of Service
         </h1>
 
-        <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto">
+    <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto">
           Please read these Terms carefully before accessing or using our
           website, products, and services.
         </p>

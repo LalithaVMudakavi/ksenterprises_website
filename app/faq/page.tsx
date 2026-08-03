@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronDown, Mail, Phone, Clock } from 'lucide-react'
+import { ChevronDown, Mail, Phone, Clock, Search, MessageCircle } from 'lucide-react'
 
 const faqs = [
   {
@@ -102,20 +102,24 @@ export default function FAQPage() {
   return (
     <div className="space-y-16 pb-12">
 
-     <section className="max-w-4xl mx-auto text-center py-4">
+      <section className="max-w-4xl mx-auto text-center py-4">
 
-  <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 mb-2">
-    <span className="text-xs font-semibold tracking-[0.15em] text-primary uppercase">
-      FAQ & Support
-    </span>
-  </div>
+        <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 mb-3">
+         <span className="text-xs font-semibold tracking-[0.15em] text-primary uppercase">
+           FAQ & Support
+         </span>
+       </div>
 
-    <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-[#173d31] leading-tight mb-1">
-    Frequently Asked Questions
-  </h1>
+        <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-[#173d31] leading-tight mb-3">
+          Frequently Asked Questions
+        </h1>
 
+         <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto">
+         Find quick answers about our products, shipping, orders, returns and organic
+         ingredients.
+         </p>
 
-</section>
+      </section>
 
     {/* FAQ Section */}
     <section className="max-w-6xl -mt-10">
@@ -142,7 +146,7 @@ export default function FAQPage() {
       <div className="max-w-7xl mx-auto text-center">
 
         <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-4xl mx-auto mb-4">
-          💬
+          <MessageCircle className="h-8 w-8 text-primary"/>
         </div>
 
         <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-1">
