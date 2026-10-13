@@ -3,7 +3,6 @@
 A modern, fully-functional e-commerce website for organic, chemical-free health products including cold-pressed oils, A2 ghee, honey, and Ayurvedic wellness solutions.
 
 ## Features
-
 ### Core Features
 - **Product Catalog**: Browse 18+ organic products across 6 categories
 - **Advanced Filtering**: Filter by category, price range, and rating
