@@ -181,7 +181,6 @@ export default function TermsPage() {
               </p>
             </div>
 
-            {/* Version */}
             <div className="pt-6 border-t border-border">
               <p className="text-sm text-muted-foreground">
                 Version: 1.0.0

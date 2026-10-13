@@ -121,7 +121,7 @@ export default function FAQPage() {
 
       </section>
 
-    {/* FAQ Section */}
+  
     <section className="max-w-6xl -mt-10">
 
       <div className="space-y-4">
