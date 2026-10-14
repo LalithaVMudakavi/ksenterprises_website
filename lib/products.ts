@@ -79,9 +79,8 @@ export const products: Product[] = [
 
    
       variants: [
-    { unit: '1L', price: 480 },
-    { unit: '500ML', price: 200 },
-    { unit: '200ML', price: 120 },
+    { unit: '1L', price: 180 },
+    { unit: '500ML', price: 100 },
   ],
 
     image: '/images/mustard-oil.png',
@@ -118,8 +117,8 @@ export const products: Product[] = [
     description: 'Cold-extracted safflower oil with light texture and healthy unsaturated fats. Suitable for daily cooking.',
     
       variants: [
-    { unit: '1L', price: 580 },
-    { unit: '5L', price: 1900 },
+    { unit: '1L', price: 600 },
+    { unit: '5L', price: 2900 },
     { unit: '500ML', price: 310 },
   ],
 
@@ -175,7 +174,7 @@ export const products: Product[] = [
    
       variants: [
     { unit: '1L', price: 350 },
-     { unit: '5L', price: 1750 },
+     { unit: '5L', price: 1450 },
     { unit: '500ML', price: 180 },
     { unit: '200ML', price: 100 },
   ],
@@ -346,7 +345,7 @@ export const products: Product[] = [
     
       variants: [
     { unit: '500gm', price: 300 },
-    { unit: '200gm', price: 180 },
+    { unit: '200gm', price: 120 },
   ],
 
     image: '/images/honey.png',
@@ -381,8 +380,8 @@ export const products: Product[] = [
     description: 'Organically processed natural jaggery powder packed with minerals. A healthy alternative to refined sugar for daily consumption.',
   
       variants: [
-    { unit: '1kg', price: 100},
-    { unit: '500gm', price: 50 },
+    { unit: '1kg', price: 110},
+    { unit: '500gm', price: 60 },
   ],
 
     image: '/images/jaggary-powder.png',
