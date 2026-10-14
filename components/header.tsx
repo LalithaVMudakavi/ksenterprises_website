@@ -368,12 +368,12 @@
 
 'use client'
 
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { ShoppingCart, Heart, Search, Menu, X, ChevronDown, Package } from 'lucide-react'
 import { useCart } from '@/lib/context'
 import { useWishlist } from '@/lib/context'
-import { CATEGORIES } from '@/lib/products'
+import { CATEGORIES, products } from '@/lib/products'
 import { useEffect, useRef } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 import Image from 'next/image'
@@ -396,8 +396,24 @@ export function Header() {
   const { wishlistCount } = useWishlist()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [searchFocused, setSearchFocused] = useState(false)
   const [categoryOpen, setCategoryOpen] = useState(false)
   const categoryRef = useRef<HTMLDivElement>(null)
+
+  const searchResults = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase()
+    if (!query) return []
+
+    return products
+      .filter(
+        (product) =>
+          product.name.toLowerCase().includes(query) ||
+          product.description.toLowerCase().includes(query) ||
+          product.category.toLowerCase().includes(query)
+      )
+      .slice(0, 6)
+  }, [searchQuery])
 
   // const isCategoryPage = pathname.startsWith('/products')
 
@@ -848,16 +864,68 @@ export function Header() {
             <Search size={20} />
           </button> */}
 
-<div className="hidden xl:flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/15">
-  
-  <span className="text-sm">
-    🚚
-  </span>
+<div className="relative hidden xl:block w-72 shrink-0">
+  <div className="flex items-center gap-2 rounded-full border border-primary/15 bg-primary/10 px-4 py-2">
+    <Search size={17} className="shrink-0 text-primary" />
+    <input
+      type="search"
+      value={searchQuery}
+      onChange={(event) => setSearchQuery(event.target.value)}
+      onFocus={() => setSearchFocused(true)}
+      onBlur={() => setSearchFocused(false)}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          setSearchQuery('')
+          setSearchFocused(false)
+          event.currentTarget.blur()
+        }
+      }}
+      placeholder="Search products..."
+      aria-label="Search products"
+      aria-expanded={searchFocused && !!searchQuery.trim()}
+      className="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+    />
+  </div>
 
-  <p className="text-xs font-medium text-primary whitespace-nowrap">
-    Free Shipping Above ₹1,000
-  </p>
-
+  {searchFocused && searchQuery.trim() && (
+    <div className="absolute right-0 top-full z-50 mt-2 max-h-96 w-96 overflow-y-auto rounded-2xl border border-border bg-white shadow-xl">
+      {searchResults.length > 0 ? (
+        <div className="divide-y divide-border">
+          {searchResults.map((product) => (
+            <Link
+              key={product.id}
+              href={`/products/${product.id}`}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => {
+                setSearchQuery('')
+                setSearchFocused(false)
+              }}
+              className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-secondary"
+            >
+              <Image
+                src={product.image}
+                alt={product.name}
+                width={48}
+                height={48}
+                className="h-12 w-12 rounded-lg object-cover"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium text-foreground">{product.name}</p>
+                <p className="truncate text-xs text-muted-foreground">{product.description}</p>
+              </div>
+              <span className="whitespace-nowrap text-sm font-semibold text-primary">
+                ₹{product.variants[0]?.price}
+              </span>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <p className="px-4 py-6 text-center text-sm text-muted-foreground">
+          This product is not available.
+        </p>
+      )}
+    </div>
+  )}
 </div>
 
           {/* Wishlist */}
