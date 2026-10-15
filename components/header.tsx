@@ -855,14 +855,7 @@ export function Header() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2 ml-auto">
-          {/* Mobile Search */}
-          {/* <button
-            onClick={() => setSearchOpen(!searchOpen)}
-            className="md:hidden p-2 rounded-lg hover:bg-secondary transition-colors"
-            aria-label="Search"
-          >
-            <Search size={20} />
-          </button> */}
+         
 
 <div className="relative hidden xl:block w-72 shrink-0">
   <div className="flex items-center gap-2 rounded-full border border-primary/15 bg-primary/10 px-4 py-2">
