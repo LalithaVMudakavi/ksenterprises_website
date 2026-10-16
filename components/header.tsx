@@ -1,369 +1,3 @@
-// 'use client'
-
-// import React, { useState } from 'react'
-// import Link from 'next/link'
-// import { ShoppingCart, Heart, Search, Menu, X, ChevronDown, Package } from 'lucide-react'
-// import { useCart } from '@/lib/context'
-// import { useWishlist } from '@/lib/context'
-// import { CATEGORIES } from '@/lib/products'
-// import { useEffect, useRef } from 'react'
-// import { usePathname, useSearchParams } from 'next/navigation'
-
-// export function Header() {
-//   const pathname = usePathname()
-//   const searchParams = useSearchParams()
-
-//   const category = searchParams.get('category')
-
-//   const isHomePage = pathname === '/'
-
-//   const isProductsPage = pathname === '/products' && !category
-
-//   const isCategoryPage = pathname === '/products' && !!category
-
-//   const { cartCount } = useCart()
-//   const { wishlistCount } = useWishlist()
-//   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-//   const [searchOpen, setSearchOpen] = useState(false)
-//   const [categoryOpen, setCategoryOpen] = useState(false)
-//   const categoryRef = useRef<HTMLDivElement>(null)
-
-//   // const isCategoryPage = pathname.startsWith('/products')
-
-//   const categoryLinks = Object.entries(CATEGORIES).map(([key, label]) => ({
-//     href: `/products?category=${key}`,
-//     label,
-//   }))
-
-//   useEffect(() => {
-//   function handleClickOutside(event: MouseEvent) {
-//     if (
-//       categoryRef.current &&
-//       !categoryRef.current.contains(event.target as Node)
-//     ) {
-//       setCategoryOpen(false)
-//     }
-//   }
-
-//   document.addEventListener('mousedown', handleClickOutside)
-
-//   return () => {
-//     document.removeEventListener('mousedown', handleClickOutside)
-//   }
-// }, [])
-
-//   return (
-//     <header className="sticky top-0 z-50 bg-background border-b border-border">
-//       {/* Promo bar */}
-//       {/* <div className="bg-primary text-primary-foreground py-2.5 px-4 text-center text-sm font-medium">
-//         Free shipping on orders above ₹1,000 • Organic & Chemical-Free Guaranteed
-//       </div> */}
-
-//       {/* Main header */}
-//       <div className="px-4 md:px-6 py-4 flex items-center justify-between gap-8">
-//          <div className="flex items-center justify-start pl-2 gap-3">
-
-//         {/* <Link
-//           href="/"
-//           className="flex items-center gap-3"
-//         > */}
-
-//           {/* Logo Icon */}
-//           <div className="w-11 h-11 rounded-2xl bg-primary/10 border border-primary/10 flex items-center justify-center">
-
-//             <span className="text-xl">
-//               🌿
-//             </span>
-
-//           </div>
-
-//           {/* Logo Text */}
-//           <div className="hidden sm:block">
-
-//             <h1 className="text-[22px] font-bold tracking-tight text-foreground leading-none">
-
-//               K S Enterprises
-
-//             </h1>
-
-//             <p className="text-xs text-muted-foreground mt-1">
-
-//               Organic & Natural Products
-
-//             </p>
-
-//           </div>
-// {/* 
-//         </Link> */}
-
-//       </div>
-//         {/* Desktop Navigation */}
-//         <nav className="hidden lg:flex items-center gap-1">
-//           <Link
-//   href="/"
-//   className={`
-//     relative px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300
-//     ${
-//       isHomePage
-//         ? 'text-primary bg-primary/10'
-//         : 'text-foreground hover:bg-secondary'
-//     }
-//   `}
-// >
-//   Home
-// </Link>
-
-//           {/* <Link
-//             href="/products"
-//             className="px-3 py-2 rounded-lg text-sm font-medium transition-smooth hover:bg-secondary text-foreground"
-//           >
-//             All Products
-//           </Link> */}
-
-//    <Link
-//   href="/products"
-//   className={`
-//     relative px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300
-//     ${
-//       isProductsPage
-//         ? 'text-primary bg-primary/10'
-//         : 'text-foreground hover:bg-secondary'
-//     }
-//   `}
-// >
-//   All Products
-// </Link>
-
-//          <div className="relative" ref={categoryRef}>
-
-//   {/* Categories Button */}
-// <button
-//   onClick={() => setCategoryOpen(!categoryOpen)}
-//   className={`
-//     px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 flex items-center gap-2
-//     ${
-//       isCategoryPage
-//         ? 'text-primary bg-primary/10'
-//         : 'text-foreground hover:bg-secondary'
-//     }
-//   `}
-// >
-//     Categories
-
-//     <ChevronDown
-//       size={16}
-//       className={`transition-transform duration-300 ${
-//         categoryOpen ? 'rotate-180' : ''
-//       }`}
-//     />
-//   </button>
-
-//   {/* Dropdown */}
-//   {categoryOpen && (
-//     <div className="absolute left-0 top-full mt-3 w-64 bg-white border border-gray-200 rounded-2xl shadow-2xl overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-200">
-
-//       <div className="p-2">
-
-//         {categoryLinks.map(({ href, label }) => (
-
-//           <Link
-//             key={href}
-//             href={href}
-//             onClick={() => {
-//   requestAnimationFrame(() => {
-//     setCategoryOpen(false)
-//   })
-// }}
-//             className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-gray-700 hover:bg-green-50 hover:text-green-700 transition-all duration-200"
-//           >
-
-//             {label}
-
-//             <span className="opacity-0 hover:opacity-100">
-//               →
-//             </span>
-
-//           </Link>
-
-//         ))}
-
-//       </div>
-
-//     </div>
-//   )}
-
-// </div>
-//           {/* <Link
-//             href="/about"
-//             className="px-3 py-2 rounded-lg text-sm font-medium transition-smooth hover:bg-secondary text-foreground"
-//           >
-//             About
-//           </Link> */}
-
-//           <Link
-//   href="/about"
-//   className={`
-//     relative px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300
-//     ${
-//       pathname === '/about'
-//         ? 'text-primary bg-primary/10'
-//         : 'text-foreground hover:bg-secondary'
-//     }
-//   `}
-// >
-//   About
-// </Link>
-
-//         </nav>
-
-//         {/* Right Actions */}
-//         <div className="flex items-center gap-2 ml-auto">
-//           {/* Mobile Search */}
-//           <button
-//             onClick={() => setSearchOpen(!searchOpen)}
-//             className="md:hidden p-2 rounded-lg hover:bg-secondary transition-colors"
-//             aria-label="Search"
-//           >
-//             <Search size={20} />
-//           </button>
-
-//           {/* Orders */}
-// {/* <Link
-//   href="/orders"
-//   className="p-2 rounded-lg hover:bg-secondary transition-colors relative group"
-//   aria-label="Orders"
-// >
-//   <Package size={20} />
-//   <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-foreground text-background text-xs rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-//     Orders
-//   </span>
-// </Link> */}
-
-// <div className="hidden xl:flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/15">
-  
-//   <span className="text-sm">
-//     🚚
-//   </span>
-
-//   <p className="text-xs font-medium text-primary whitespace-nowrap">
-//     Free Shipping Above ₹1,000
-//   </p>
-
-// </div>
-
-//           {/* Wishlist */}
-//           <Link
-//             href="/wishlist"
-//             className="p-2 rounded-lg hover:bg-secondary transition-colors relative group"
-//             aria-label="Wishlist"
-//           >
-//             <Heart size={20} />
-//             {wishlistCount > 0 && (
-//               <span className="absolute -top-1 -right-1 bg-accent text-accent-foreground text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
-//                 {wishlistCount}
-//               </span>
-//             )}
-//             <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-foreground text-background text-xs rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-//               Wishlist
-//             </span>
-//           </Link>
-
-//           {/* Cart */}
-//           <Link
-//             href="/cart"
-//             className="p-2 rounded-lg hover:bg-secondary transition-colors relative group"
-//             aria-label="Shopping cart"
-//           >
-//             <ShoppingCart size={20} />
-//             {cartCount > 0 && (
-//               <span className="absolute -top-1 -right-1 bg-accent text-accent-foreground text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
-//                 {cartCount}
-//               </span>
-//             )}
-//             <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-foreground text-background text-xs rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-//               Cart
-//             </span>
-//           </Link>
-
-//           {/* Mobile menu button */}
-//           <button
-//             className="lg:hidden p-2 rounded-lg hover:bg-secondary transition-colors"
-//             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-//             aria-label="Toggle menu"
-//           >
-//             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-//           </button>
-//         </div>
-//       </div>
-
-//       {/* Mobile Search Bar */}
-//       {searchOpen && (
-//         <div className="md:hidden px-4 pb-4">
-//           <div className="flex items-center gap-2 bg-secondary rounded-full px-4 py-2.5 border border-border">
-//             <Search size={18} className="text-muted-foreground" />
-//             <input
-//               type="text"
-//               placeholder="Search products..."
-//               className="bg-transparent text-sm placeholder-muted-foreground outline-none w-full"
-//               autoFocus
-//             />
-//           </div>
-//         </div>
-//       )}
-
-//       {/* Mobile Menu */}
-//       {mobileMenuOpen && (
-//         <div className="lg:hidden border-t border-border bg-secondary">
-//           <div className="px-4 py-4 space-y-2">
-//             <Link
-//               href="/products"
-//               className="block px-3 py-2.5 rounded-lg text-sm font-medium text-foreground hover:bg-background transition-colors"
-//               onClick={() => setMobileMenuOpen(false)}
-//             >
-//               All Products
-//             </Link>
-
-//             {/* Mobile Categories */}
-//             <button
-//               onClick={() => setCategoryOpen(!categoryOpen)}
-//               className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-foreground hover:bg-background transition-colors flex items-center justify-between"
-//             >
-//               Categories
-//               <ChevronDown size={16} className={`transition-transform ${categoryOpen ? 'rotate-180' : ''}`} />
-//             </button>
-//             {categoryOpen && (
-//               <div className="pl-4 space-y-1">
-//                 {categoryLinks.map(({ href, label }) => (
-//                   <Link
-//                     key={href}
-//                     href={href}
-//                     className="block px-3 py-2 rounded-lg text-sm text-foreground hover:bg-background transition-colors"
-//                     onClick={() => {
-//                       setMobileMenuOpen(false)
-//                       setCategoryOpen(false)
-//                     }}
-//                   >
-//                     {label}
-//                   </Link>
-//                 ))}
-//               </div>
-//             )}
-
-//             <Link
-//               href="/about"
-//               className="block px-3 py-2.5 rounded-lg text-sm font-medium text-foreground hover:bg-background transition-colors"
-//               onClick={() => setMobileMenuOpen(false)}
-//             >
-//               About
-//             </Link>
-//           </div>
-//         </div>
-//       )}
-//     </header>
-//   )
-// }
-
-
 
 
 'use client'
@@ -452,8 +86,7 @@ export function Header() {
   sticky
   top-0
   z-50
-  bg-white/90
-  backdrop-blur-xl
+  bg-white
   border-b
   border-[#e7ece8]
   shadow-sm
@@ -466,14 +99,17 @@ export function Header() {
       <div className="
   px-4
   sm:px-6
-  lg:px-10
-  py-4
+  lg:px-8
+  xl:px-10
+  py-3
+  lg:py-4
   flex
   items-center
-  justify-between
-  gap-6
+  gap-3
+  sm:gap-4
+  xl:gap-6
 ">
-         <div className="flex items-center justify-start gap-3">
+         <div className="flex shrink-0 items-center justify-start gap-3">
 
          <div className="flex items-center gap-3">
 
@@ -534,12 +170,13 @@ export function Header() {
             CENTER : NAVIGATION
         ======================= */}
 
-        <div className="hidden lg:flex justify-center w-full">
+        <div className="hidden min-w-0 flex-1 justify-center lg:flex">
           <nav
             className="
             flex
             items-center
-            gap-2
+            gap-1
+            xl:gap-2
             rounded-full
             border
             border-[#173d31]/10
@@ -557,7 +194,8 @@ export function Header() {
               className={`
               group
               relative
-              px-5
+              px-3
+              xl:px-5
               py-2.5
               rounded-full
               text-sm
@@ -598,7 +236,8 @@ export function Header() {
               className={`
               group
               relative
-              px-5
+              px-3
+              xl:px-5
               py-2.5
               rounded-full
               text-sm
@@ -645,7 +284,8 @@ export function Header() {
                 flex
                 items-center
                 gap-2
-                px-5
+                px-3
+                xl:px-5
                 py-2.5
                 rounded-full
                 text-sm
@@ -817,7 +457,8 @@ export function Header() {
               className={`
               group
               relative
-              px-5
+              px-3
+              xl:px-5
               py-2.5
               rounded-full
               text-sm
@@ -854,12 +495,19 @@ export function Header() {
         </div>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2 ml-auto">
-         
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          {/* Mobile Search */}
+          {/* <button
+            onClick={() => setSearchOpen(!searchOpen)}
+            className="md:hidden p-2 rounded-lg hover:bg-secondary transition-colors"
+            aria-label="Search"
+          >
+            <Search size={20} />
+          </button> */}
 
-<div className="relative hidden xl:block w-72 shrink-0">
-  <div className="flex items-center gap-2 rounded-full border border-primary/15 bg-primary/10 px-4 py-2">
-    <Search size={17} className="shrink-0 text-primary" />
+<div className="relative hidden w-80 shrink-0 xl:block 2xl:w-96">
+  <div className="flex items-center gap-2 rounded-full border border-primary/15 bg-primary/10 px-4 py-2.5">
+    <Search size={18} className="shrink-0 text-primary" />
     <input
       type="search"
       value={searchQuery}
@@ -876,12 +524,12 @@ export function Header() {
       placeholder="Search products..."
       aria-label="Search products"
       aria-expanded={searchFocused && !!searchQuery.trim()}
-      className="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+      className="w-full bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
     />
   </div>
 
   {searchFocused && searchQuery.trim() && (
-    <div className="absolute right-0 top-full z-50 mt-2 max-h-96 w-96 overflow-y-auto rounded-2xl border border-border bg-white shadow-xl">
+    <div className="absolute right-0 top-full z-50 mt-2 max-h-96 w-80 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-2xl border border-border bg-white shadow-xl 2xl:w-96">
       {searchResults.length > 0 ? (
         <div className="divide-y divide-border">
           {searchResults.map((product) => (

@@ -9,6 +9,7 @@ import { products, reviews, CATEGORIES } from '@/lib/products'
 import { useCart, useWishlist } from '@/lib/context'
 import { useParams } from 'next/navigation'
 import { toast } from 'sonner'
+import { ProductCard } from '@/components/product-card'
 
 export default function ProductPage() {
   const params = useParams()
@@ -328,6 +329,25 @@ border-[#edf1ed]">
 )}
         </div>
       </div>
+
+         {relatedProducts.length > 0 && (
+        <section className="border-t border-border pt-10 sm:pt-12">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-primary">More to explore</p>
+              <h2 className="text-2xl font-bold tracking-tight text-foreground">You may also like</h2>
+            </div>
+            <Link href={`/products?category=${encodeURIComponent(product.category)}`} className="shrink-0 text-sm font-semibold text-primary hover:underline">
+              View all
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {relatedProducts.map((relatedProduct) => (
+              <ProductCard key={relatedProduct.id} product={relatedProduct} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Related products */}
       {/* {relatedProducts.length > 0 && (
