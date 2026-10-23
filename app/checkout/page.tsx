@@ -40,15 +40,8 @@ export default function CheckoutPage() {
   })
 
   const subtotal = cartTotal
-  const shipping = useMemo(() => {
-  return formData.shippingMethod === 'express'
-    ? 250
-    : subtotal > 1000
-    ? 0
-    : 100
-}, [formData.shippingMethod, subtotal])
-  const tax = Math.round(subtotal * 0.05)
-  const total = subtotal + shipping + tax
+  const shipping = useMemo(() => (subtotal > 1000 ? 0 : 100), [subtotal])
+  const total = subtotal + shipping
 
   const stepOrder: Step[] = ['address', 'shipping', 'payment', 'confirmation']
 
@@ -76,6 +69,11 @@ export default function CheckoutPage() {
   alert('Please fill all required fields')
   return false
 }
+  const city = formData.city.trim().toLowerCase()
+  if (city !== 'bangalore' && city !== 'bengaluru') {
+    alert('We currently deliver only within Bangalore/Bengaluru.')
+    return false
+  }
   return true
 }
 
@@ -133,8 +131,6 @@ PAYMENT SUMMARY
 --------------------------------------
 Subtotal       : ₹${order.pricing.subtotal}
 Shipping       : ₹${order.pricing.shipping}
-Tax            : ₹${order.pricing.tax}
-
 Grand Total    : ₹${order.pricing.total}
 
 ======================================
@@ -173,7 +169,7 @@ const handlePlaceOrder = async () => {
   const snapshotSummary = {
     subtotal,
     shipping,
-    tax,
+    tax: 0,
     total,
   }
 
@@ -297,10 +293,6 @@ if (!result.success) {
               <span className="text-muted-foreground">Shipping</span>
               <span className="font-semibold"> {orderSummary.shipping === 0 ? 'Free' : `₹${orderSummary.shipping}`}</span>
             </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-muted-foreground">Tax</span>
-              <span className="font-semibold">₹{orderSummary.tax}</span>
-            </div>
             <div className="flex justify-between border-t border-border pt-3 mt-3">
               <span className="font-bold text-foreground">Total</span>
               <span className="text-2xl font-bold text-primary">₹{orderSummary.total}</span>
@@ -369,6 +361,11 @@ if (!result.success) {
                 </h2>
               </div>
 
+              <div className="rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-muted-foreground">
+                Delivery is currently available only within Bangalore/Bengaluru.
+                Please enter Bangalore or Bengaluru as your city.
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <input
                   type="text"
@@ -420,9 +417,10 @@ if (!result.success) {
                 <input
                   type="text"
                   name="city"
-                  placeholder="City"
+                  placeholder="City (Bengaluru only)*"
                   value={formData.city}
                   onChange={handleInputChange}
+                  required
                   className="px-4 py-3 border border-border rounded-lg bg-background text-foreground placeholder-muted-foreground focus:ring-2 focus:ring-primary outline-none"
                 />
                 <input
@@ -465,8 +463,7 @@ if (!result.success) {
 
               <div className="space-y-3">
                 {[
-                  { id: 'standard-delivery', label: 'Standard Delivery', desc: '5-7 business days', price: subtotal > 1000 ? 0 : 100 },
-                  { id: 'express-delivery', label: 'Express Delivery', desc: '2-3 business days', price: 250 },
+                  { id: 'standard-delivery', label: 'Standard Delivery', desc: '1 business day', price: shipping },
                 ].map((option) => (
                   <label
                     key={option.id}
@@ -587,19 +584,12 @@ if (!result.success) {
                 </div>
               ))} */}
 
-             {step === 'confirmation' ? orderItems.map((item, index) => (
-                <div key={index} className="flex justify-between text-sm">
-                <span>{item.name} x {item.quantity}</span>
-                <span>₹{item.total}</span>
-              </div>
-             ))
-             : cartItems.map((item) => (
+             {cartItems.map((item) => (
              <div key={item.id} className="flex justify-between text-sm">
              <span>{item.name}({item.selectedVariant?.unit || item.variants?.[0]?.unit}) x {item.cartQuantity}</span>
              <span>₹{( item.selectedVariant?.price || item.variants?.[0]?.price || 0 ) * item.cartQuantity}</span>
             </div>
-            ))
-          }
+            ))}
             </div>
 
             {/* Pricing */}
@@ -611,10 +601,6 @@ if (!result.success) {
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Shipping</span>
                 <span className="font-semibold">{shipping === 0 ? 'Free' : `₹${shipping}`}</span>
-              </div>
-              <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Tax</span>
-                <span className="font-semibold">₹{tax}</span>
               </div>
               <div className="flex justify-between border-t border-border pt-3 mt-3">
                 <span className="font-bold text-foreground">Total</span>

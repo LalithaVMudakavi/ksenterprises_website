@@ -1,214 +1,235 @@
-import {
-  Shield,
-  Database,
-  Lock,
-  Mail,
-  Eye,
-} from 'lucide-react'
-
 export default function PrivacyPage() {
   return (
-       <div className="space-y-16 pb-12">
-
-     <section className="max-w-4xl mx-auto text-center py-4">
-
-         <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 mb-3">
-           <span className="text-xs font-semibold tracking-[0.15em] text-primary uppercase">
-             Privacy & Security
-           </span>
-         </div>
-
+    <div className="space-y-16 pb-12">
+      <section className="max-w-4xl mx-auto text-center py-4">
+        <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 mb-3">
+          <span className="text-xs font-semibold tracking-[0.15em] text-primary uppercase">
+            Privacy &amp; Security
+          </span>
+        </div>
         <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-[#173d31] leading-tight mb-3">
           Privacy Policy
         </h1>
-
         <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto">
-          Learn how we collect, use, protect, and safeguard your personal
-          information while providing a secure shopping experience.
+          This Privacy Policy describes how your personal information is
+          collected, used, and shared when you visit or make a purchase from{' '}
+          <a
+            href="https://www.ksenterprises.com"
+            className="text-primary underline"
+          >
+            www.ksenterprises.com
+          </a>{' '}
+          (the “Site”).
         </p>
       </section>
 
-      {/* Policy Cards */}
- {/* Privacy Content */}
-<section className="-mt-10">
+      <section className="-mt-10">
+        <div className="rounded-4xl border border-border bg-card/70 backdrop-blur-sm p-6 md:p-10 lg:p-12">
+          <div className="space-y-10 text-muted-foreground leading-8">
+            <section>
+              <h2 className="text-2xl font-bold text-foreground mb-4">
+                Personal information we collect
+              </h2>
+              <p>
+                When you visit the Site, we automatically collect certain
+                information about your device, including information about your
+                web browser, IP address, time zone, and some of the cookies
+                installed on your device. As you browse the Site, we also
+                collect information about the individual web pages or products
+                that you view, what websites or search terms referred you to
+                the Site, and how you interact with the Site. We refer to this
+                automatically collected information as “Device Information”.
+              </p>
+              <p className="mt-4">
+                We collect Device Information using the following technologies:
+              </p>
+              <ul className="list-disc pl-6 mt-3 space-y-3">
+                <li>
+                  “Cookies” are data files placed on your device or computer
+                  and often include an anonymous unique identifier. For more
+                  information about cookies and how to disable them, visit{' '}
+                  <a
+                    href="https://www.allaboutcookies.org"
+                    className="text-primary underline"
+                  >
+                    allaboutcookies.org
+                  </a>
+                  .
+                </li>
+                <li>
+                  “Log files” track actions occurring on the Site and collect
+                  data including your IP address, browser type, Internet
+                  service provider, referring/exit pages, and date/time stamps.
+                </li>
+                <li>
+                  “Web beacons”, “tags”, and “pixels” are electronic files used
+                  to record information about how you browse the Site.
+                </li>
+              </ul>
+              <p className="mt-4">
+                Additionally, when you make or attempt to make a purchase
+                through the Site, we collect certain information from you,
+                including your name, billing address, shipping address, payment
+                information, email address, and phone number. We refer to this
+                information as “Order Information”.
+              </p>
+              <p className="mt-4">
+                When we talk about “Personal Information” in this Privacy
+                Policy, we are talking about both Device Information and Order
+                Information.
+              </p>
+            </section>
 
-  <div className="rounded-4xl border border-border bg-card/70 backdrop-blur-sm p-6 md:p-10 lg:p-12">
+            <section>
+              <h2 className="text-2xl font-bold text-foreground mb-4">
+                How do we use your personal information?
+              </h2>
+              <p>
+                We use the Order Information that we collect generally to
+                fulfill orders placed through the Site, including processing
+                your payment information, arranging for shipping, and providing
+                invoices and/or order confirmations. Additionally, we use this
+                Order Information to:
+              </p>
+              <ul className="list-disc pl-6 mt-3 space-y-2">
+                <li>Communicate with you;</li>
+                <li>Screen our orders for potential risk or fraud; and</li>
+                <li>
+                  When in line with the preferences you have shared with us,
+                  provide you with information or advertising relating to our
+                  products or services.
+                </li>
+              </ul>
+              <p className="mt-4">
+                We use the Device Information that we collect to help screen
+                for potential risk and fraud (in particular, your IP address),
+                and more generally to improve and optimize our Site, for
+                example by generating analytics about how our customers browse
+                and interact with the Site and assessing the success of our
+                marketing and advertising campaigns.
+              </p>
+            </section>
 
-    {/* Intro */}
-    <div className="mb-10">
-      <p className="text-base md:text-lg leading-8 text-muted-foreground">
-        This Privacy Policy explains how Organic Health collects, uses,
-        stores, and protects personal information obtained through this
-        website and any other digital platforms operated by Organic Health.
-        This includes information provided when you contact us, request
-        information, use our services, or engage with us through our website
-        or business activities.
-      </p>
-    </div>
+            <section>
+              <h2 className="text-2xl font-bold text-foreground mb-4">
+                Sharing your personal information
+              </h2>
+              <p>
+                We share your Personal Information with third parties to help
+                us use it as described above. For example, we use Shopify to
+                power our online store. You can read more about how Shopify
+                uses your Personal Information in its{' '}
+                <a
+                  href="https://www.shopify.com/legal/privacy"
+                  className="text-primary underline"
+                >
+                  Privacy Policy
+                </a>
+                . We also use Google Analytics to help us understand how our
+                customers use the Site. You can read more about how Google
+                uses your Personal Information in its{' '}
+                <a
+                  href="https://policies.google.com/privacy"
+                  className="text-primary underline"
+                >
+                  Privacy Policy
+                </a>{' '}
+                or{' '}
+                <a
+                  href="https://tools.google.com/dlpage/gaoptout"
+                  className="text-primary underline"
+                >
+                  opt out of Google Analytics
+                </a>
+                .
+              </p>
+              <p className="mt-4">
+                Finally, we may also share your Personal Information to comply
+                with applicable laws and regulations, to respond to a subpoena,
+                search warrant, or other lawful request for information we
+                receive, or to otherwise protect our rights.
+              </p>
+            </section>
 
-    {/* Sections */}
-    <div className="space-y-10">
+            <section>
+              <h2 className="text-2xl font-bold text-foreground mb-4">
+                Do not track
+              </h2>
+              <p>
+                Please note that we do not alter our Site’s data collection and
+                use practices when we see a Do Not Track signal from your
+                browser.
+              </p>
+            </section>
 
-      {/* 1 */}
-      <div>
-        <h2 className="text-2xl font-bold text-foreground mb-4">
-          1. Information About Us
-        </h2>
+            <section>
+              <h2 className="text-2xl font-bold text-foreground mb-4">
+                Your rights
+              </h2>
+              <p>
+                If you are a European resident, you have the right to access
+                personal information we hold about you and to ask that your
+                personal information be corrected, updated, or deleted. If you
+                would like to exercise this right, please contact us using the
+                contact information below.
+              </p>
+              <p className="mt-4">
+                If you are a European resident, we note that we are processing
+                your information in order to fulfill contracts we might have
+                with you (for example, if you make an order through the Site),
+                or otherwise to pursue our legitimate business interests
+                listed above. Please also note that your information will be
+                transferred outside of Europe, including to Canada and the
+                United States.
+              </p>
+            </section>
 
-        <p className="text-muted-foreground leading-8">
-          Organic Health is responsible for determining how and why your
-          personal data is processed. We operate as an organic wellness and
-          health products company, providing natural, chemical-free products
-          to customers across multiple regions.
-        </p>
-      </div>
+            <section>
+              <h2 className="text-2xl font-bold text-foreground mb-4">
+                Data retention
+              </h2>
+              <p>
+                When you place an order through the Site, we will maintain your
+                Order Information for our records unless and until you ask us
+                to delete this information.
+              </p>
+            </section>
 
-      {/* 2 */}
-      <div>
-        <h2 className="text-2xl font-bold text-foreground mb-4">
-          2. What Is Personal Data?
-        </h2>
+            <section>
+              <h2 className="text-2xl font-bold text-foreground mb-4">
+                Changes
+              </h2>
+              <p>
+                We may update this Privacy Policy from time to time to reflect,
+                for example, changes to our practices or for other operational,
+                legal, or regulatory reasons.
+              </p>
+            </section>
 
-        <p className="text-muted-foreground leading-8">
-          Personal data refers to any information that can identify an
-          individual directly or indirectly. This may include your name,
-          email address, phone number, delivery address, payment details,
-          IP address, or other online identifiers.
-        </p>
-      </div>
-
-      {/* 3 */}
-      <div>
-        <h2 className="text-2xl font-bold text-foreground mb-4">
-          3. Whose Personal Data We Process
-        </h2>
-
-        <p className="text-muted-foreground leading-8">
-          We primarily process personal data relating to customers,
-          suppliers, partners, service providers, and individuals who
-          interact with us through our website, products, or business
-          activities.
-        </p>
-      </div>
-
-      {/* 4 */}
-      <div>
-        <h2 className="text-2xl font-bold text-foreground mb-5">
-          4. How We Collect Personal Information
-        </h2>
-
-        <ul className="space-y-4">
-          {[
-            'When you submit enquiries or contact requests',
-            'When you purchase or use our products and services',
-            'When you create an account on our platform',
-            'When you subscribe to newsletters or promotional updates',
-            'When you attend events or participate in surveys',
-            'When we receive information from trusted partners',
-          ].map((item, index) => (
-            <li
-              key={index}
-              className="flex gap-4 text-muted-foreground leading-7"
-            >
-              <span className="text-primary font-semibold">
-                {index + 1}.
-              </span>
-
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* 5 */}
-      <div>
-        <h2 className="text-2xl font-bold text-foreground mb-4">
-          5. Tracking and Online Activity
-        </h2>
-
-        <p className="text-muted-foreground leading-8">
-          Our website may use cookies and similar technologies to understand
-          how visitors interact with our content and improve user experience.
-          You may manage cookie preferences through your browser settings.
-        </p>
-      </div>
-
-      {/* 6 */}
-      <div>
-        <h2 className="text-2xl font-bold text-foreground mb-5">
-          6. How We Use Personal Information
-        </h2>
-
-        <ul className="space-y-4">
-          {[
-            'To process and deliver orders',
-            'To provide customer support and respond to enquiries',
-            'To improve our website and shopping experience',
-            'To send updates, offers, and newsletters',
-            'To maintain security and prevent fraud',
-            'To comply with legal and regulatory obligations',
-          ].map((item, index) => (
-            <li
-              key={index}
-              className="flex gap-4 text-muted-foreground leading-7"
-            >
-              <span className="text-primary font-semibold">
-                {index + 1}.
-              </span>
-
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* 7 */}
-      <div>
-        <h2 className="text-2xl font-bold text-foreground mb-4">
-          7. Disclosure of Personal Data
-        </h2>
-
-        <p className="text-muted-foreground leading-8">
-          We may share personal information with trusted service providers,
-          delivery partners, payment gateways, and technology providers where
-          necessary to operate our business or deliver services. Information
-          may also be disclosed where required by law.
-        </p>
-      </div>
-
-      {/* 8 */}
-      <div>
-        <h2 className="text-2xl font-bold text-foreground mb-4">
-          8. Your Rights
-        </h2>
-
-        <p className="text-muted-foreground leading-8">
-          Depending on applicable data protection laws, you may have rights
-          including access to your personal data, correction of inaccurate
-          information, deletion of data, restriction of processing, or
-          withdrawal of consent.
-        </p>
-      </div>
-
-      {/* 9 */}
-      <div>
-        <h2 className="text-2xl font-bold text-foreground mb-4">
-          9. Contact Us
-        </h2>
-
-        <p className="text-muted-foreground leading-8">
-          If you have questions about this Privacy Policy or how we handle
-          personal data, please contact us at{' '}
-          <span className="text-foreground font-medium">
-            privacy@organichealth.com
-          </span>
-          .
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
+            <section>
+              <h2 className="text-2xl font-bold text-foreground mb-4">
+                Contact us
+              </h2>
+              <p>
+                For more information about our privacy practices, if you have
+                questions, or if you would like to make a complaint, please
+                contact us by email at{' '}
+                <a
+                  href="mailto:leagal@anveshan.farm"
+                  className="text-primary underline"
+                >
+                  support@ksenterprises.com
+                </a>
+              </p>
+              <address className="mt-4 not-italic text-foreground">
+                <strong>KS Enterprises</strong>
+                <br />
+               No 113/A, 1st main, avalahalli new bda layout, 60th feet main road girinagar, Bangalore 560085
+              </address>
+            </section>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

@@ -6,6 +6,7 @@ export const CATEGORIES = {
   honey: 'Honey',
   'healthy-foods': 'Healthy Foods',
   butter: 'Butter',
+  'dry-fruits': 'Dry Fruits',
   // medicines: 'Ayurvedic Medicines',
 }
 
@@ -23,7 +24,7 @@ export const products: Product[] = [
     { unit: '200ML', price: 100 },
   ],
 
-    image: '/images/castor-oil.png',
+    image: '/images/woodpressed-oils/castor-oil.png',
     category: 'oils',
     rating: 4.8,
     reviewCount: 234,
@@ -43,7 +44,7 @@ export const products: Product[] = [
     { unit: '200ML', price: 500 },
   ],
 
-    image: '/images/badam-oil.png',
+    image: '/images/woodpressed-oils/badam-oil.png',
     category: 'oils',
     rating: 4.8,
     reviewCount: 167,
@@ -65,7 +66,7 @@ export const products: Product[] = [
   ],
 
 
-    image: '/images/groundnut-oil.png',
+    image: '/images/woodpressed-oils/groundnut-oil.png',
     category: 'oils',
     rating: 4.7,
     reviewCount: 198,
@@ -83,7 +84,7 @@ export const products: Product[] = [
     { unit: '500ML', price: 100 },
   ],
 
-    image: '/images/mustard-oil.png',
+    image: '/images/woodpressed-oils/mustard-oil.png',
     category: 'oils',
     rating: 4.8,
     reviewCount: 167,
@@ -103,7 +104,7 @@ export const products: Product[] = [
     { unit: '200ML', price: 150 },
   ],
 
-    image: '/images/sesame-oil.png',
+    image: '/images/woodpressed-oils/sesame-oil.png',
     category: 'oils',
     rating: 4.8,
     reviewCount: 167,
@@ -122,7 +123,7 @@ export const products: Product[] = [
     { unit: '500ML', price: 310 },
   ],
 
-    image: '/images/safflower-oil.png',
+    image: '/images/woodpressed-oils/safflower-oil.png',
     category: 'oils',
     rating: 4.8,
     reviewCount: 167,
@@ -141,7 +142,7 @@ export const products: Product[] = [
     { unit: '200ML', price: 50 },
   ],
 
-    image: '/images/deepam-oil.png',
+    image: '/images/woodpressed-oils/deepam-oil.png',
     category: 'oils',
     rating: 4.8,
     reviewCount: 167,
@@ -159,7 +160,7 @@ export const products: Product[] = [
     { unit: '200ML', price: 100 },
   ],
 
-    image: '/images/bhringaraj-oil.png',
+    image: '/images/woodpressed-oils/bhringaraj-oil.png',
     category: 'oils',
     rating: 4.8,
     reviewCount: 167,
@@ -179,7 +180,7 @@ export const products: Product[] = [
     { unit: '200ML', price: 100 },
   ],
 
-    image: '/images/sunflower-oil.png',
+    image: '/images/woodpressed-oils/sunflower-oil.png',
     category: 'oils',
     rating: 4.8,
     reviewCount: 167,
@@ -199,7 +200,7 @@ export const products: Product[] = [
     { unit: '200ML', price: 150 },
   ],
 
-    image: '/images/coconut-oil.png',
+    image: '/images/woodpressed-oils/coconut-oil.png',
     category: 'oils',
     rating: 4.9,
     reviewCount: 412,
@@ -219,7 +220,7 @@ export const products: Product[] = [
     { unit: '200ML', price: 160 },
   ],
 
-    image: '/images/niger-oil.png',
+    image: '/images/woodpressed-oils/niger-oil.png',
     category: 'oils',
     rating: 4.6,
     reviewCount: 156,
@@ -238,7 +239,7 @@ export const products: Product[] = [
     { unit: '200ML', price: 100 },
   ],
 
-    image: '/images/pongamia-oil.png',
+    image: '/images/woodpressed-oils/pongamia-oil.png',
     category: 'oils',
     rating: 4.8,
     reviewCount: 167,
@@ -257,7 +258,7 @@ export const products: Product[] = [
     { unit: '200ML', price: 120},
   ],
 
-    image: '/images/neem-oil.png',
+    image: '/images/woodpressed-oils/neem-oil.png',
     category: 'oils',
     rating: 4.8,
     reviewCount: 167,
@@ -275,7 +276,7 @@ export const products: Product[] = [
     { unit: '250ML', price: 320 },
   ],
 
-    image: '/images/organic-ghee.png',
+    image: '/images/ghee/organic-ghee.png',
     category: 'ghee',
     rating: 4.9,
     reviewCount: 523,
@@ -294,7 +295,7 @@ export const products: Product[] = [
     { unit: '250ML', price: 270 },
   ],
 
-    image: '/images/buffalo-ghee.png',
+    image: '/images/ghee/buffalo-ghee.png',
     category: 'ghee',
     rating: 4.9,
     reviewCount: 523,
@@ -313,7 +314,7 @@ export const products: Product[] = [
     { unit: '250ML', price: 260 },
   ],
 
-    image: '/images/butter.png',
+    image: '/images/butter/cow-butter.png',
     category: 'butter',
     rating: 4.7,
     reviewCount: 289,
@@ -330,7 +331,7 @@ export const products: Product[] = [
     { unit: '250ML', price: 200 },
   ],
 
-    image: '/images/buffalo-butter.png',
+    image: '/images/butter/buffalo-butter.png',
     category: 'butter',
     rating: 4.7,
     reviewCount: 289,
@@ -348,7 +349,7 @@ export const products: Product[] = [
     { unit: '200gm', price: 120 },
   ],
 
-    image: '/images/honey.png',
+    image: '/images/healthy-foods/honey_image.png',
     category: 'honey',
     rating: 4.8,
     reviewCount: 341,
@@ -363,11 +364,11 @@ export const products: Product[] = [
     description: 'Organically processed natural jaggery packed with minerals. A healthy alternative to refined sugar for daily consumption.',
   
       variants: [
-    { unit: '1kg', price: 100},
-    { unit: '500gm', price: 50 },
+    { unit: '1kg', price: 110},
+    { unit: '500gm', price: 60 },
   ],
 
-    image: '/images/organic-jaggary.png',
+    image: '/images/healthy-foods/organic-jaggary.png',
     category: 'healthy-foods',
     rating: 4.5,
     reviewCount: 127,
@@ -384,7 +385,7 @@ export const products: Product[] = [
     { unit: '500gm', price: 60 },
   ],
 
-    image: '/images/jaggary-powder.png',
+    image: '/images/healthy-foods/jaggary-powder.png',
     category: 'healthy-foods',
     rating: 4.5,
     reviewCount: 127,
@@ -402,7 +403,7 @@ export const products: Product[] = [
     { unit: '500gm', price: 50 },     
   ],
 
-    image: '/images/malnad-jaggary.png',
+    image: '/images/healthy-foods/malnad-jaggary.png',
     category: 'healthy-foods',
     rating: 4.5,
     reviewCount: 127,
@@ -420,7 +421,7 @@ export const products: Product[] = [
     { unit: '500gm', price: 40  },
   ],
 
-    image: '/images/groundnut.png',
+    image: '/images/healthy-foods/groundnut.png',
     category: 'healthy-foods',
     rating: 4.6,
     reviewCount: 213,
@@ -440,7 +441,7 @@ export const products: Product[] = [
     { unit: '200gm', price: 100 },
   ],
 
-    image: '/images/coconut.png',
+    image: '/images/healthy-foods/coconut.png',
     category: 'healthy-foods',
     rating: 4.7,
     reviewCount: 298,
@@ -458,7 +459,7 @@ export const products: Product[] = [
     { unit: '200gm', price: 100 },
   ],
 
-    image: '/images/turmericpowder.png',
+    image: '/images/healthy-foods/turmericpowder.png',
     category: 'healthy-foods',
     rating: 4.8,
     reviewCount: 412,
@@ -476,7 +477,7 @@ export const products: Product[] = [
     { unit: '500gm', price: 40 },
   ],
 
-    image: '/images/pinkrocksalt.png',
+    image: '/images/healthy-foods/pinkrocksalt.png',
     category: 'healthy-foods',
     rating: 4.8,
     reviewCount: 412,
@@ -484,6 +485,160 @@ export const products: Product[] = [
     benefits: ['Rich in Essential Minerals','Supports Hydration','Balances Electrolytes','No Additives or Chemicals'],
     certification: 'Organic Certified',
   },
+ {
+  id: '26',
+  name: 'Badam',
+  description: 'Premium-quality almonds with a naturally crunchy texture and mild, nutty flavour. A nutritious dry fruit packed with healthy fats, plant-based protein, and essential nutrients.',
+  variants: [
+    { unit: '1kg', price: 1250 },
+    { unit: '500gm', price: 625 },
+  ],
+  image: '/images/dry-fruits/badam.png',
+  category: 'dry-fruits',
+  rating: 4.8,
+  reviewCount: 412,
+  inStock: true,
+  benefits: [
+    'Rich in Vitamin E',
+    'Contains Healthy Fats',
+    'Provides Plant-Based Protein',
+    'A Good Source of Dietary Fibre'
+  ],
+  certification: 'Organic Certified',
+},
+
+{
+  id: '27',
+  name: 'Pista',
+  description: 'Delicious pistachios with a distinctive nutty flavour and satisfying crunch. Rich in plant-based protein, dietary fibre, healthy fats, and essential vitamins and minerals.',
+  variants: [
+    { unit: '1kg', price: 1800 },
+    { unit: '500gm', price: 900 },
+  ],
+  image: '/images/dry-fruits/pista.png',
+  category: 'dry-fruits',
+  rating: 4.8,
+  reviewCount: 412,
+  inStock: true,
+  benefits: [
+    'Rich in Plant-Based Protein',
+    'Contains Dietary Fibre',
+    'Provides Healthy Fats',
+    'Source of Essential Vitamins and Minerals'
+  ],
+  certification: 'Organic Certified',
+},
+
+{
+  id: '28',
+  name: 'Cashew',
+  description: 'Premium cashews with a naturally creamy texture and rich, buttery flavour. They provide plant-based protein, healthy fats, and important minerals for everyday nutrition.',
+  variants: [
+    { unit: '1kg', price: 1000 },
+    { unit: '500gm', price: 500 },
+  ],
+  image: '/images/dry-fruits/cashew.png',
+  category: 'dry-fruits',
+  rating: 4.8,
+  reviewCount: 412,
+  inStock: true,
+  benefits: [
+    'Source of Plant-Based Protein',
+    'Contains Healthy Unsaturated Fats',
+    'Rich in Copper',
+    'Provides Magnesium for Everyday Nutrition'
+  ],
+  certification: 'Organic Certified',
+},
+
+{
+  id: '29',
+  name: 'grapes',
+  description: 'Naturally sweet dried grapes, also known as raisins, with a soft, chewy texture. A delicious snack that provides natural energy, dietary fibre, and essential minerals.',
+  variants: [
+    { unit: '1kg', price: 400 },
+    { unit: '500gm', price: 200 },
+  ],
+  image: '/images/dry-fruits/grapes.png',
+  category: 'dry-fruits',
+  rating: 4.8,
+  reviewCount: 412,
+  inStock: true,
+  benefits: [
+    'Provides Natural Energy',
+    'Contains Dietary Fibre',
+    'Source of Potassium',
+    'Naturally Sweet Snack'
+  ],
+  certification: 'Organic Certified',
+},
+
+{
+  id: '30',
+  name: 'walnut',
+  description: 'Premium walnuts with a rich, earthy flavour and delicate crunch. They are especially valued for their plant-based omega-3 ALA, along with healthy fats, fibre, and essential nutrients.',
+  variants: [
+    { unit: '1kg', price: 1400 },
+    { unit: '500gm', price: 700 },
+  ],
+  image: '/images/dry-fruits/walnut.png',
+  category: 'dry-fruits',
+  rating: 4.8,
+  reviewCount: 412,
+  inStock: true,
+  benefits: [
+    'Contains Plant-Based Omega-3 ALA',
+    'Rich in Healthy Fats',
+    'Provides Plant-Based Protein',
+    'Contains Antioxidant Compounds'
+  ],
+  certification: 'Organic Certified',
+},
+
+{
+  id: '31',
+  name: 'dry-dates',
+  description: 'Naturally sweet dry dates with a rich flavour and satisfying chewy texture. They provide natural energy, dietary fibre, potassium, and other essential minerals.',
+  variants: [
+    { unit: '1kg', price: 500 },
+    { unit: '500gm', price: 250 },
+  ],
+  image: '/images/dry-fruits/dry-dates.png',
+  category: 'dry-fruits',
+  rating: 4.8,
+  reviewCount: 412,
+  inStock: true,
+  benefits: [
+    'Provides Natural Energy',
+    'Contains Dietary Fibre',
+    'Source of Potassium',
+    'Naturally Sweet Without Added Sugar'
+  ],
+  certification: 'Organic Certified',
+},
+
+{
+  id: '32',
+  name: 'anjura',
+  description: 'Naturally sweet dried figs with a unique, chewy texture and delicate flavour. A wholesome dry fruit that offers dietary fibre, natural sweetness, and essential minerals.',
+  variants: [
+    { unit: '1kg', price: 1300 },
+    { unit: '500gm', price: 650 },
+  ],
+  image: '/images/dry-fruits/anjura.png',
+  category: 'dry-fruits',
+  rating: 4.8,
+  reviewCount: 412,
+  inStock: true,
+  benefits: [
+    'Rich in Dietary Fibre',
+    'Contains Calcium',
+    'Source of Potassium',
+    'Naturally Sweet and Flavourful'
+  ],
+  certification: 'Organic Certified',
+},
+
 ]
 
 export const reviews = [

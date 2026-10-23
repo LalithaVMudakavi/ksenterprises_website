@@ -5,6 +5,7 @@ export type Category =
   | 'honey'
   | 'healthy-foods'
   | 'butter'
+  | 'dry-fruits'
 
 
 export interface ProductVariant {

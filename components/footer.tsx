@@ -461,6 +461,17 @@ duration-300">
                   Healthy Foods
                 </Link>
               </li>
+
+               <li>
+                <Link href="/products?category=dry-fruits" className="text-white/80
+hover:text-white
+hover:translate-x-1
+inline-block
+transition-all
+duration-300">
+                  Dry Fruits
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -498,7 +509,7 @@ hover:translate-x-1
 inline-block
 transition-all
 duration-300">
-                  Shipping & Returns
+                  Shipping Policy
                 </Link>
               </li>
               <li>
@@ -518,7 +529,27 @@ hover:translate-x-1
 inline-block
 transition-all
 duration-300">
-                  Terms & Conditions
+                  Terms of Service
+                </Link>
+              </li>
+              <li>
+                <Link href="/cancellation" className="text-white/80
+hover:text-white
+hover:translate-x-1
+inline-block
+transition-all
+duration-300">
+                  Cancellation Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/refund" className="text-white/80
+hover:text-white
+hover:translate-x-1
+inline-block
+transition-all
+duration-300">
+                  Refund Policy
                 </Link>
               </li>
             </ul>
@@ -571,7 +602,7 @@ border-white/10
 "
 >
                 <Mail size={18} className="text-[#f6d365] shrink-0 mt-1"  />
-                <p>support@organichealth.com</p>
+                <p>support@ksenterprises.com</p>
               </div>
             </div>
           </div>
@@ -588,7 +619,7 @@ Crafted with care for healthier living.
 
   {/* Facebook */}
   <Link
-    href="https://facebook.com"
+    href="https://www.facebook.com/share/19c8zAhUXW/"
     target="_blank"
     className="
       w-10

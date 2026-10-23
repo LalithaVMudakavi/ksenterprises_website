@@ -12,8 +12,7 @@ export default function CartPage() {
 
   const subtotal = cartTotal
   const shipping = subtotal > 1000 ? 0 : 100
-  const tax = Math.round(subtotal * 0.05) // 5% tax
-  const total = subtotal + shipping + tax
+  const total = subtotal + shipping
 
   if (cartItems.length === 0) {
     return (
@@ -174,10 +173,6 @@ export default function CartPage() {
                 <span className="text-foreground font-semibold">₹{subtotal}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Tax (5%)</span>
-                <span className="text-foreground font-semibold">₹{tax}</span>
-              </div>
-              <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Shipping</span>
                 <span className="text-foreground font-semibold">
                   {shipping === 0 ? (
@@ -198,7 +193,6 @@ export default function CartPage() {
                 <span className="text-lg font-bold text-foreground">Total</span>
                 <span className="text-2xl font-bold text-primary">₹{total}</span>
               </div>
-              <p className="text-xs text-muted-foreground">Including all taxes</p>
             </div>
 
             {/* Checkout button */}
