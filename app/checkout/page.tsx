@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ChevronRight, Lock, Truck, Home, CreditCard } from 'lucide-react'
 import { useCart } from '@/lib/context'
@@ -26,6 +26,7 @@ export default function CheckoutPage() {
   tax: 0,
   total: 0,
 })
+const [orderNumber, setOrderNumber] = useState('')
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -45,12 +46,17 @@ export default function CheckoutPage() {
 
   const stepOrder: Step[] = ['address', 'shipping', 'payment', 'confirmation']
 
- const isStepAccessible = (target: Step) => {
+
+const isStepAccessible = (target: Step) => {
   const currentIndex = stepOrder.indexOf(step)
   const targetIndex = stepOrder.indexOf(target)
 
   return targetIndex <= currentIndex
 }
+
+const [isSubmitting, setIsSubmitting] = useState(false)
+const submissionInProgress = useRef(false)
+
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target
@@ -139,104 +145,128 @@ Please prepare and process this order.
 `
 }
 
+
 const handlePlaceOrder = async () => {
+  if (submissionInProgress.current) return
   if (!validateAddress()) return
 
-  // ✅ Snapshot cart items
- const snapshotItems: OrderItem[] =
-  cartItems.map((item) => {
+  if (cartItems.length === 0) {
+    alert('Your cart is empty.')
+    return
+  }
 
-    const price =
-      item.selectedVariant?.price ||
-      item.variants?.[0]?.price ||
-      0
+  submissionInProgress.current = true
+  setIsSubmitting(true)
 
-    const unit =
-      item.selectedVariant?.unit ||
-      item.variants?.[0]?.unit ||
-      ''
+  try {
+    const snapshotItems: OrderItem[] = cartItems.map((item) => {
+      const price =
+        item.selectedVariant?.price ??
+        item.variants?.[0]?.price ??
+        0
 
-    return {
-      name: item.name,
-      quantity: item.cartQuantity,
-      unit,
-      price,
-      total: price * item.cartQuantity,
+      const unit =
+        item.selectedVariant?.unit ??
+        item.variants?.[0]?.unit ??
+        ''
+
+      return {
+        name: item.name,
+        quantity: item.cartQuantity,
+        unit,
+        price,
+        total: price * item.cartQuantity,
+      }
+    })
+
+    const snapshotSummary = {
+      subtotal,
+      shipping,
+      tax: 0,
+      total,
     }
-  })
 
-  // ✅ Snapshot pricing
-  const snapshotSummary = {
-    subtotal,
-    shipping,
-    tax: 0,
-    total,
+    const newOrderId = `ORD${Date.now()}`
+    const createdAt = new Date().toISOString()
+
+    const newOrder = {
+      id: newOrderId,
+      createdAt,
+      items: snapshotItems,
+      pricing: snapshotSummary,
+      customer: {
+        name: `${formData.firstName} ${formData.lastName}`.trim(),
+        phone: formData.phone.trim(),
+        email: formData.email.trim(),
+      },
+      address: {
+        street: formData.address.trim(),
+        city: formData.city.trim(),
+        state: formData.state.trim(),
+        pincode: formData.pincode.trim(),
+      },
+      shippingMethod: formData.shippingMethod,
+      paymentMethod: formData.paymentMethod,
+    }
+
+    // Save the order before attempting notifications.
+    const storedOrders = JSON.parse(
+      localStorage.getItem('orders') || '[]'
+    )
+
+    if (!Array.isArray(storedOrders)) {
+      throw new Error('Stored orders data is invalid.')
+    }
+
+    localStorage.setItem(
+      'orders',
+      JSON.stringify([newOrder, ...storedOrders])
+    )
+
+    // Show confirmation independently of WhatsApp delivery.
+    setOrderNumber(newOrderId)
+    setOrderItems(snapshotItems)
+    setOrderSummary(snapshotSummary)
+    clearCart()
+    setStep('confirmation')
+
+    // Notifications are best-effort; they must not undo checkout.
+    try {
+      const response = await fetch('/api/place-order', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(newOrder),
+      })
+
+      const result = await response.json()
+
+      if (!response.ok || !result.success) {
+        console.error('Order notification API failed:', result)
+      } else if (
+        result.notifications &&
+        Object.values(result.notifications).some(
+          (status) => status !== 'sent'
+        )
+      ) {
+        console.warn('One or more WhatsApp notifications failed:', result)
+      }
+    } catch (notificationError) {
+      console.error(
+        'WhatsApp notification request failed:',
+        notificationError
+      )
+    }
+  } catch (error) {
+    console.error('Unable to save order locally:', error)
+    alert('Unable to save your order in this browser.')
+  } finally {
+    submissionInProgress.current = false
+    setIsSubmitting(false)
   }
-
-  // ✅ Generate order ID
-  const newOrderId = `ORD${Date.now().toString().slice(-6)}`
-
-  // ✅ Build order object
-  const newOrder = {
-    id: newOrderId,
-    createdAt: new Date().toISOString(),
-
-    items: snapshotItems,
-
-    pricing: snapshotSummary,
-
-    customer: {
-      name: `${formData.firstName} ${formData.lastName}`.trim(),
-      phone: formData.phone,
-      email: formData.email,
-    },
-
-    address: {
-      street: formData.address,
-      city: formData.city,
-      state: formData.state,
-      pincode: formData.pincode,
-    },
-
-    shippingMethod: formData.shippingMethod,
-    paymentMethod: formData.paymentMethod,
-  }
-
-  // ✅ Save order in localStorage
-  const existingOrders = JSON.parse(
-    localStorage.getItem('orders') || '[]'
-  )
-
-  localStorage.setItem(
-    'orders',
-    JSON.stringify([newOrder, ...existingOrders])
-  )
-
-  // ✅ Preserve order data for confirmation page
-  setOrderItems(snapshotItems)
-  setOrderSummary(snapshotSummary)
-
-  const response = await fetch('/api/place-order', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify(newOrder),
-})
-
-const result = await response.json()
-
-if (!result.success) {
-  alert(result.message)
-  return
 }
 
-  // ✅ Clear cart AFTER saving everything
-  clearCart()
-
-  // ✅ Move to confirmation page
-  setStep('confirmation')
-}
   if (cartItems.length === 0 && step !== 'confirmation') {
     return (
       <div className="text-center py-16">
@@ -263,7 +293,7 @@ if (!result.success) {
         </p>
         <div className="bg-card border border-border rounded-xl p-8 mb-8 text-left">
           <p className="text-sm text-muted-foreground mb-4">Order Number:</p>
-          <p className="text-2xl font-bold text-primary mb-8">#ORD{Date.now().toString().slice(-6)}</p>
+          <p className="text-2xl font-bold text-primary mb-8">#{orderNumber}</p>
           <div className="space-y-4 pb-8 border-b border-border">
             {/* {orderItems.map((item) => (
               <div key={item.id} className="flex justify-between items-center">
@@ -554,13 +584,16 @@ if (!result.success) {
                 >
                   Back
                 </button>
-                <button
-                  onClick={handlePlaceOrder}
-                  className="flex-1 btn-base bg-primary text-primary-foreground hover:bg-primary/90 flex items-center justify-center gap-2"
-                >
-                  <Lock size={18} />
-                  Place Order
-                </button>
+                
+<button
+  onClick={handlePlaceOrder}
+  disabled={isSubmitting}
+  className="flex-1 btn-base bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+>
+  <Lock size={18} />
+  {isSubmitting ? 'Placing Order...' : 'Place Order'}
+</button>
+
               </div>
             </div>
           )}
