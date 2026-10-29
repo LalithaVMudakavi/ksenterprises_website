@@ -295,12 +295,6 @@ const handlePlaceOrder = async () => {
           <p className="text-sm text-muted-foreground mb-4">Order Number:</p>
           <p className="text-2xl font-bold text-primary mb-8">#{orderNumber}</p>
           <div className="space-y-4 pb-8 border-b border-border">
-            {/* {orderItems.map((item) => (
-              <div key={item.id} className="flex justify-between items-center">
-                <span className="text-foreground">{item.name} x {item.cartQuantity}</span>
-                <span className="font-semibold text-foreground">₹{item.price * item.cartQuantity}</span>
-              </div>
-            ))} */}
 
             {orderItems.map((item, index) => (
   <div key={index} className="flex justify-between items-center">
