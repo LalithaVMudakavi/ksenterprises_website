@@ -247,9 +247,9 @@ const handlePlaceOrder = async () => {
         console.error('Order notification API failed:', result)
       } else if (
         result.notifications &&
-        Object.values(result.notifications).some(
-          (status) => status !== 'sent'
-        )
+       Object.values(result.notifications).some(
+  (status) => status === 'failed'
+)
       ) {
         console.warn('One or more WhatsApp notifications failed:', result)
       }
