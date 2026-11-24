@@ -736,7 +736,6 @@ export async function POST(req: Request) {
       )
     }
 
-    // Check required environment variables.
     const requiredEnv = [
       'TWILIO_ACCOUNT_SID',
       'TWILIO_AUTH_TOKEN',

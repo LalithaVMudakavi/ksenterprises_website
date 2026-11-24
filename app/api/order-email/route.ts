@@ -203,7 +203,7 @@
 //   } catch (error) {
 //     console.error('Order email API error:', error)
 
-//     return NextResponse.json(
+//     return NextResponse.json(git add .
 //       { success: false, message: 'Unable to send order emails.' },
 //       { status: 500 }
 //     )
