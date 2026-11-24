@@ -700,7 +700,7 @@ function validateWhatsAppNumber(
 ): string {
   const normalized = phone.trim()
 
-  if (!/^whatsapp:\+\d{8,15}$/.test(normalized)) {
+if (!/^whatsapp:\+\d{8,15}$/.test(normalized)) {
     throw new Error(
       `Invalid ${label} WhatsApp number. Use whatsapp:+countrycode format.`
     )
@@ -782,43 +782,46 @@ export async function POST(req: Request) {
       ContentSid: contentSid,
     })
 
-    const response = await fetch(
-      `https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Messages.json`,
-      {
-        method: 'POST',
-        headers: {
-          Authorization:
-            `Basic ${Buffer.from(
-              `${accountSid}:${authToken}`
-            ).toString('base64')}`,
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: params.toString(),
-        cache: 'no-store',
-      }
-    )
+  const response = await fetch(
+  `https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Messages.json`,
+  {
+    method: 'POST',
+    headers: {
+      Authorization:
+        `Basic ${Buffer.from(
+          `${accountSid}:${authToken}`
+        ).toString('base64')}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: params.toString(),
+    cache: 'no-store',
+  }
+)
 
     const result = await response.json()
 
-    if (!response.ok) {
-      console.error('Twilio API error:', {
-        status: response.status,
-        code: result.code,
-        message: result.message,
-      })
+   if (!response.ok) {
+  console.error('TWILIO FAILURE DETAILS:', {
+    httpStatus: response.status,
+    twilioCode: result.code,
+    twilioMessage: result.message,
+    moreInfo: result.more_info,
+  })
 
-      return NextResponse.json(
-        {
-          success: true,
-          message: 'Order processed, but owner notification failed.',
-          orderId: order.id,
-          notifications: {
-            customer: 'skipped',
-            owner: 'failed',
-          },
-        }
-      )
-    }
+  return NextResponse.json(
+    {
+      success: false,
+      message: 'Owner WhatsApp notification failed.',
+      orderId: order.id,
+      twilioCode: result.code,
+      notifications: {
+        customer: 'skipped',
+        owner: 'failed',
+      },
+    },
+    { status: 502 }
+  )
+}
 
     console.log(
       'Owner WhatsApp notification accepted:',
