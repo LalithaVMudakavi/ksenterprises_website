@@ -782,7 +782,7 @@ export async function POST(req: Request) {
     })
 
   const response = await fetch(
-  `https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Messages.json`,
+ `https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Messages.json`,
   {
     method: 'POST',
     headers: {
