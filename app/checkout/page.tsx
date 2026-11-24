@@ -233,6 +233,7 @@ const handlePlaceOrder = async () => {
     // Notifications are best-effort; they must not undo checkout.
     try {
       const response = await fetch('/api/place-order', {
+      // const response = await fetch('/api/order-email', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
