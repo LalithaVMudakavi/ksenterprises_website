@@ -139,9 +139,8 @@ export default function RefundPage() {
       {/* Page Heading */}
       <motion.section
         variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
+       initial="hidden"
+animate="visible"
         className="max-w-4xl mx-auto text-center py-4"
       >
         <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 mb-3">
@@ -161,13 +160,19 @@ export default function RefundPage() {
       </motion.section>
 
       {/* Refund Policy Content */}
-      <motion.section
+      {/* <motion.section
         variants={fadeUp}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
         className="-mt-10"
-      >
+      > */}
+      <motion.section
+  variants={fadeUp}
+  initial="hidden"
+  animate="visible"
+  className="-mt-10"
+>
         <div className="rounded-4xl border border-border bg-card/70 backdrop-blur-sm p-6 md:p-10 lg:p-12">
           <div className="space-y-10 text-muted-foreground leading-8">
 
