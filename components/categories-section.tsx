@@ -348,7 +348,7 @@ export function CategoriesSection() {
   return (
     <section
       id="categories"
-      className="scroll-mt-24 py-12 sm:py-16"
+      className="scroll-mt-30 py-12 sm:py-16"
     >
       <div className="mb-7 text-center sm:mb-9">
         <span className="mb-3 inline-flex items-center rounded-full bg-secondary px-3.5 py-1.5 text-xs font-semibold text-[#173d31]">
