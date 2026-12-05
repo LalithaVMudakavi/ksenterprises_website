@@ -31,7 +31,6 @@ A modern, fully-functional e-commerce website for organic, chemical-free health 
 10. **Terms & Conditions** - Terms of service
 
 ## Tech Stack
-
 - **Framework**: Next.js 16 with App Router
 - **UI Components**: Shadcn/ui with Radix UI
 - **Styling**: Tailwind CSS 4 with custom design tokens
