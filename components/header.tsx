@@ -35,6 +35,12 @@ export function Header() {
   const [categoryOpen, setCategoryOpen] = useState(false)
   const categoryRef = useRef<HTMLDivElement>(null)
 
+  const [isMounted, setIsMounted] = useState(false)
+
+useEffect(() => {
+  setIsMounted(true)
+}, [])
+
   const searchResults = useMemo(() => {
     const query = searchQuery.trim().toLowerCase()
     if (!query) return []
@@ -584,11 +590,17 @@ export function Header() {
             aria-label="Wishlist"
           >
             <Heart size={20} />
-            {wishlistCount > 0 && (
+            {/* {wishlistCount > 0 && (
               <span className="absolute -top-1 -right-1 bg-accent text-accent-foreground text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
                 {wishlistCount}
               </span>
-            )}
+            )} */}
+
+            {isMounted && wishlistCount > 0 && (
+  <span className="absolute -top-1 -right-1 bg-accent text-accent-foreground text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+    {wishlistCount}
+  </span>
+)}
             <span
   className="
     absolute
@@ -632,11 +644,17 @@ export function Header() {
             aria-label="Shopping cart"
           >
             <ShoppingCart size={20} />
-            {cartCount > 0 && (
+            {/* {cartCount > 0 && (
               <span className="absolute -top-1 -right-1 bg-accent text-accent-foreground text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
                 {cartCount}
               </span>
-            )}
+            )} */}
+
+            {isMounted && cartCount > 0 && (
+  <span className="absolute -top-1 -right-1 bg-accent text-accent-foreground text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+    {cartCount}
+  </span>
+)}
           <span
   className="
     absolute
