@@ -238,7 +238,7 @@ export default function TermsPage() {
               </p>
             </section>
 
-            {/* 2. Website Use */}
+
             <section>
               <h2 className="text-2xl font-bold text-foreground mb-1">
                 2. Website use

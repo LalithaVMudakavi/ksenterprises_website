@@ -178,7 +178,6 @@ export default function ShippingPage() {
               </p>
             </section>
 
-            {/* Customer Support */}
             <section>
               <h2 className="text-2xl font-bold text-foreground mb-4">
                 Customer support
