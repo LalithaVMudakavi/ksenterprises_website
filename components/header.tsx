@@ -777,7 +777,10 @@ export function Header() {
   const [categoryOpen, setCategoryOpen] = useState(false)
   const [isMounted, setIsMounted] = useState(false)
 
+  // const categoryRef = useRef<HTMLDivElement>(null)
+
   const categoryRef = useRef<HTMLDivElement>(null)
+const mobileCategoryRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     setIsMounted(true)
@@ -806,22 +809,46 @@ export function Header() {
     label,
   }))
 
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (
-        categoryRef.current &&
-        !categoryRef.current.contains(event.target as Node)
-      ) {
-        setCategoryOpen(false)
-      }
-    }
+  // useEffect(() => {
+  //   function handleClickOutside(event: MouseEvent) {
+  //     if (
+  //       categoryRef.current &&
+  //       !categoryRef.current.contains(event.target as Node)
+  //     ) {
+  //       setCategoryOpen(false)
+  //     }
+  //   }
 
-    document.addEventListener('mousedown', handleClickOutside)
+  //   document.addEventListener('mousedown', handleClickOutside)
 
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
+  //   return () => {
+  //     document.removeEventListener('mousedown', handleClickOutside)
+  //   }
+  // }, [])
+
+
+useEffect(() => {
+  function handleClickOutside(event: MouseEvent) {
+    const target = event.target as Node
+
+    const clickedDesktopCategory =
+      categoryRef.current?.contains(target)
+
+    const clickedMobileCategory =
+      mobileCategoryRef.current?.contains(target)
+
+    if (!clickedDesktopCategory && !clickedMobileCategory) {
+      setCategoryOpen(false)
     }
-  }, [])
+  }
+
+  document.addEventListener('mousedown', handleClickOutside)
+
+  return () => {
+    document.removeEventListener('mousedown', handleClickOutside)
+  }
+}, [])
+
 
   const closeSearch = () => {
     setSearchQuery('')
@@ -1443,7 +1470,12 @@ export function Header() {
       </div>
 
       {/* MOBILE NAVIGATION */}
-      <div className="lg:hidden border-t border-[#173d31]/10 bg-white">
+      {/* <div className="lg:hidden border-t border-[#173d31]/10 bg-white"> */}
+
+      <div
+  ref={mobileCategoryRef}
+  className="lg:hidden border-t border-[#173d31]/10 bg-white"
+>
 
         <nav className="grid grid-cols-4 gap-1 px-2 py-2">
 
@@ -1512,7 +1544,7 @@ export function Header() {
               font-semibold
               transition-all
               ${
-                isCategoryPage || categoryOpen
+               isCategoryPage
                   ? 'bg-[#173d31] text-white shadow-sm'
                   : 'text-gray-600 hover:bg-[#173d31]/5'
               }

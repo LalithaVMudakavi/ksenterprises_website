@@ -387,7 +387,9 @@ import {
   useMemo,
   useEffect,
 } from 'react'
-import { useSearchParams } from 'next/navigation'
+// import { useSearchParams } from 'next/navigation'
+
+import { useSearchParams, useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { ProductCard } from '@/components/product-card'
 // import { FilterSidebar } from '@/components/filter-sidebar'
@@ -409,8 +411,12 @@ const fadeUp = {
   },
 }
 
+// function ProductsContent() {
+//   const searchParams = useSearchParams()
+
 function ProductsContent() {
   const searchParams = useSearchParams()
+  const router = useRouter()
 
   const [showFilters, setShowFilters] = useState(false)
 
@@ -499,13 +505,35 @@ function ProductsContent() {
     }
   }, [selectedCategory, priceRange, selectedRating, sortBy, searchQuery])
 
+  const handleCategoryChange = (value: string) => {
+  const nextCategory = value || undefined
+
+  setSelectedCategory(nextCategory)
+
+  router.push(
+    nextCategory
+      ? `/products?category=${encodeURIComponent(nextCategory)}`
+      : '/products'
+  )
+}
+
+  // const handleResetFilters = () => {
+  //   setSelectedCategory(undefined)
+  //   setPriceRange([0, 10000])
+  //   setSelectedRating(undefined)
+  //   setSortBy('popular')
+  //   setSearchQuery('')
+  // }
+
   const handleResetFilters = () => {
-    setSelectedCategory(undefined)
-    setPriceRange([0, 10000])
-    setSelectedRating(undefined)
-    setSortBy('popular')
-    setSearchQuery('')
-  }
+  setSelectedCategory(undefined)
+  setPriceRange([0, 10000])
+  setSelectedRating(undefined)
+  setSortBy('popular')
+  setSearchQuery('')
+
+  router.push('/products')
+}
 
   return (
     <div className="space-y-8 pb-4">
@@ -606,9 +634,10 @@ function ProductsContent() {
           {/* Category */}
           <select
             value={selectedCategory || ''}
-            onChange={(e) =>
-              setSelectedCategory(e.target.value || undefined)
-            }
+            // onChange={(e) =>
+            //   setSelectedCategory(e.target.value || undefined)
+            // }
+            onChange={(e) => handleCategoryChange(e.target.value)}
             className="
               h-10
               min-w-55
