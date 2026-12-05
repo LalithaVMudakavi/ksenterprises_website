@@ -290,13 +290,20 @@ export default function PrivacyPage() {
       </motion.section>
 
       {/* Privacy Policy Content */}
-      <motion.section
+      {/* <motion.section
         variants={fadeUp}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
         className="-mt-10"
-      >
+      > */}
+
+      <motion.section
+  variants={fadeUp}
+  initial="hidden"
+  animate="visible"
+  className="-mt-10"
+>
         <div className="rounded-4xl border border-border bg-card/70 backdrop-blur-sm p-6 md:p-10 lg:p-12">
           <div className="space-y-10 text-muted-foreground leading-8">
 
