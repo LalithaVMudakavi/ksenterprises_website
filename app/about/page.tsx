@@ -160,8 +160,7 @@ const commitments = [
      <motion.section
   variants={fadeUp}
   initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true, amount: 0.2 }}
+animate="visible"
    className="max-w-4xl mx-auto text-center py-4">
 
     <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 mb-3">
@@ -187,9 +186,8 @@ const commitments = [
 
 <motion.section
   variants={fadeUp}
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true, amount: 0.2 }}
+initial="hidden"
+animate="visible"
    className="-mt-6">
 
  <motion.div
@@ -567,9 +565,8 @@ const commitments = [
 
 <motion.section
   variants={fadeUp}
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true, amount: 0.2 }}
+initial="hidden"
+animate="visible"
    className="py-20">
 
   <div className="max-w-3xl mx-auto text-center">
@@ -652,8 +649,7 @@ const commitments = [
 <motion.section
   variants={fadeUp}
   initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true, amount: 0.2 }}
+animate="visible"
   className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-[#173d31] via-[#245443] to-[#2e6d53] py-16 px-8 lg:px-16 text-center text-white">
 
   <div className="absolute -left-32 top-0 h-80 w-80 rounded-full bg-[#f3df9b]/10 blur-3xl" />
