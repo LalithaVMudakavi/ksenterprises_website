@@ -1418,7 +1418,7 @@ useEffect(() => {
                 aria-label="Clear search"
                 className="shrink-0 text-gray-400 hover:text-gray-700"
               >
-                <X size={16} />
+                {/* <X size={16} /> */}
               </button>
             )}
           </div>
