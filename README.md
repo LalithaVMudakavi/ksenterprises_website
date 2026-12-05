@@ -41,7 +41,6 @@ A modern, fully-functional e-commerce website for organic, chemical-free health 
 - **Font**: Geist (system fonts)
 
 ## Project Structure
-
 ```
 /vercel/share/v0-project/
 ├── app/
