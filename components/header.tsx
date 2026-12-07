@@ -765,9 +765,19 @@ export function Header() {
 
   const category = searchParams.get('category')
 
+  // const isHomePage = pathname === '/'
+  // const isProductsPage = pathname === '/products' && !category
+  // const isCategoryPage = pathname === '/products' && !!category
+
   const isHomePage = pathname === '/'
-  const isProductsPage = pathname === '/products' && !category
-  const isCategoryPage = pathname === '/products' && !!category
+
+const isProductsPage = pathname === '/products'
+
+const isCategoryPage =
+  pathname === '/products' && Boolean(category)
+
+const isAllProductsPage =
+  pathname === '/products' && !category
 
   const { cartCount } = useCart()
   const { wishlistCount } = useWishlist()
@@ -776,6 +786,7 @@ export function Header() {
   const [searchFocused, setSearchFocused] = useState(false)
   const [categoryOpen, setCategoryOpen] = useState(false)
   const [isMounted, setIsMounted] = useState(false)
+  
 
   // const categoryRef = useRef<HTMLDivElement>(null)
 
@@ -995,7 +1006,7 @@ useEffect(() => {
                 transition-all
                 duration-300
                 ${
-                  isProductsPage
+                 isAllProductsPage
                     ? 'bg-[#173d31] text-white shadow-lg'
                     : 'text-gray-700 hover:bg-[#173d31]/8 hover:text-[#173d31]'
                 }
@@ -1003,7 +1014,7 @@ useEffect(() => {
             >
               All Products
 
-              {!isProductsPage && (
+              {!isAllProductsPage && (
                 <span className="
                   absolute
                   left-1/2
@@ -1518,7 +1529,7 @@ useEffect(() => {
               font-semibold
               transition-all
               ${
-                isProductsPage
+               isAllProductsPage
                   ? 'bg-[#173d31] text-white shadow-sm'
                   : 'text-gray-600 hover:bg-[#173d31]/5'
               }
