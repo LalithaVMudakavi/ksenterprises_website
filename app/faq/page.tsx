@@ -477,7 +477,7 @@ export default function FAQPage() {
               </p>
 
               <p className="font-medium text-foreground">
-                Mon - Fri • 9AM - 6PM
+                Monday - Sunday • 10AM - 7PM
               </p>
             </div>
 
