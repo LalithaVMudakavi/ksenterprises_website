@@ -372,7 +372,7 @@ export function CategoriesSection() {
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:gap-5 lg:grid-cols-3">
         {Object.entries(CATEGORIES).map(([key, label]) => (
           <Link
             key={key}
