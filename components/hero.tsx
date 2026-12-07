@@ -351,7 +351,7 @@ export function Hero() {
       {/* Optimized Background Image */}
 <div className="absolute inset-0">
   <Image
-    src="/images/hero-image.png"
+    src="/images/hero-image.webp"
     alt="KS Enterprises wood-pressed oils and natural food products"
     fill
     priority
