@@ -354,7 +354,7 @@ export function CategoriesSection() {
     // sm:scroll-mt-[300px]
     // lg:scroll-mt-28
     scroll-mt-24
-sm:scroll-mt-28
+sm:scroll-mt-18
 lg:scroll-mt-28
     py-12
     sm:py-16
