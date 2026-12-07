@@ -80,8 +80,8 @@ export const products: Product[] = [
 
    
       variants: [
-    { unit: '1L', price: 180 },
-    { unit: '500ML', price: 100 },
+    { unit: '1L', price: 450 },
+    { unit: '500ML', price: 225 },
   ],
 
     image: '/images/woodpressed-oils/mustard-oil.png',
@@ -118,7 +118,7 @@ export const products: Product[] = [
     description: 'Cold-extracted safflower oil with light texture and healthy unsaturated fats. Suitable for daily cooking.',
     
       variants: [
-    { unit: '1L', price: 600 },
+    { unit: '1L', price: 580 },
     { unit: '5L', price: 2900 },
     { unit: '500ML', price: 310 },
   ],
@@ -137,9 +137,8 @@ export const products: Product[] = [
     description: 'Traditional deepam oil blend specially prepared for lighting lamps during पूजा and spiritual rituals.',
     
       variants: [
-    { unit: '1L', price: 180 },
-    { unit: '500ML', price: 90 },
-    { unit: '200ML', price: 50 },
+    { unit: '1L', price: 200 },
+    { unit: '500ML', price: 100 },
   ],
 
     image: '/images/woodpressed-oils/deepam-oil.png',
@@ -174,9 +173,9 @@ export const products: Product[] = [
     description: 'Pure cold-extracted sunflower oil with natural nutrients retained. Ideal for healthy everyday cooking.',
    
       variants: [
-    { unit: '1L', price: 350 },
+    { unit: '1L', price: 400 },
      { unit: '5L', price: 1450 },
-    { unit: '500ML', price: 180 },
+    { unit: '500ML', price: 200 },
     { unit: '200ML', price: 100 },
   ],
 
@@ -194,10 +193,10 @@ export const products: Product[] = [
     description: 'Pure cold-pressed coconut oil made from fresh coconuts without refining or chemicals. Retains natural aroma and nutrients.',
     
       variants: [
-    { unit: '1L', price: 600 },
+    { unit: '1L', price: 300 },
     { unit: '5L', price: 2950 },
-    { unit: '500ML', price: 320 },
-    { unit: '200ML', price: 150 },
+    { unit: '500ML', price: 170 },
+    { unit: '200ML', price: 85 },
   ],
 
     image: '/images/woodpressed-oils/coconut-oil.png',
@@ -253,8 +252,8 @@ export const products: Product[] = [
     description: 'Pure cold-extracted neem oil traditionally used for skincare, hair care, and natural plant care.',
    
       variants: [
-    { unit: '1L', price: 600},
-    { unit: '500ML', price: 300 },
+    { unit: '1L', price: 500},
+    { unit: '500ML', price: 250 },
     { unit: '200ML', price: 120},
   ],
 
@@ -473,8 +472,8 @@ export const products: Product[] = [
     description:   'Naturally sourced Pink Rock Salt rich in essential minerals. Unrefined, chemical-free, and perfect for healthy everyday cooking.',
    
       variants: [
-    { unit: '1kg', price: 80 },
-    { unit: '500gm', price: 40 },
+    { unit: '1kg', price: 90 },
+    { unit: '500gm', price: 45 },
   ],
 
     image: '/images/healthy-foods/pinkrocksalt.png',
@@ -490,8 +489,8 @@ export const products: Product[] = [
   name: 'Badam',
   description: 'Premium-quality almonds with a naturally crunchy texture and mild, nutty flavour. A nutritious dry fruit packed with healthy fats, plant-based protein, and essential nutrients.',
   variants: [
-    { unit: '1kg', price: 1250 },
-    { unit: '500gm', price: 625 },
+    { unit: '1L', price: 5000 },
+    { unit: '500ML', price: 2500 },
   ],
   image: '/images/dry-fruits/badam.png',
   category: 'dry-fruits',

@@ -10,9 +10,9 @@ export default function CartPage() {
   const { cartItems, removeFromCart, updateQuantity, cartTotal, clearCart } = useCart()
   const [promoCode, setPromoCode] = useState('')
 
-  const subtotal = cartTotal
-  const shipping = subtotal > 1000 ? 0 : 100
-  const total = subtotal + shipping
+const subtotal = cartTotal
+const shipping = 0
+const total = subtotal + shipping
 
   if (cartItems.length === 0) {
     return (
@@ -182,9 +182,9 @@ export default function CartPage() {
                   )}
                 </span>
               </div>
-              {shipping === 0 && (
+              {/* {shipping === 0 && (
                 <p className="text-xs text-primary font-semibold">✓ Free shipping unlocked!</p>
-              )}
+              )} */}
             </div>
 
             {/* Total */}

@@ -41,7 +41,7 @@ const [orderNumber, setOrderNumber] = useState('')
   })
 
   const subtotal = cartTotal
-  const shipping = useMemo(() => (subtotal > 1000 ? 0 : 100), [subtotal])
+const shipping = 0
   const total = subtotal + shipping
 
   const stepOrder: Step[] = ['address', 'shipping', 'payment', 'confirmation']
