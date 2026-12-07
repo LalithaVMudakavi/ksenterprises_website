@@ -522,7 +522,8 @@ crafted using traditional methods.
             </div>
 
             {/* TRUST CARDS */}
-       {/* TRUST CARDS */}
+    
+{/* TRUST CARDS */}
 <div className="
   grid
   grid-cols-2
@@ -532,16 +533,19 @@ crafted using traditional methods.
   mt-6
   sm:mt-8
   max-w-2xl
+  w-full
 ">
 
   {/* Natural Ingredients */}
   <div className="
+    min-w-0
+    min-h-[76px]
     bg-white/10
     backdrop-blur-md
     border border-white/20
     rounded-xl
     sm:rounded-2xl
-    p-3
+    p-2.5
     sm:p-3.5
     flex
     items-center
@@ -560,10 +564,10 @@ crafted using traditional methods.
     </div>
 
     <div className="min-w-0">
-      <p className="font-bold text-white text-xs sm:text-sm whitespace-nowrap">
+      <p className="font-bold text-white text-xs sm:text-sm">
         Natural Oils
       </p>
-      <p className="text-[10px] sm:text-xs text-gray-200 whitespace-nowrap">
+      <p className="text-[10px] sm:text-xs text-gray-200">
         Selected Ingredients
       </p>
     </div>
@@ -571,12 +575,14 @@ crafted using traditional methods.
 
   {/* Traditional Processing */}
   <div className="
+    min-w-0
+    min-h-[76px]
     bg-white/10
     backdrop-blur-md
     border border-white/20
     rounded-xl
     sm:rounded-2xl
-    p-3
+    p-2.5
     sm:p-3.5
     flex
     items-center
@@ -595,10 +601,10 @@ crafted using traditional methods.
     </div>
 
     <div className="min-w-0">
-      <p className="font-bold text-white text-xs sm:text-sm whitespace-nowrap">
+      <p className="font-bold text-white text-xs sm:text-sm">
         Traditional
       </p>
-      <p className="text-[10px] sm:text-xs text-gray-200 whitespace-nowrap">
+      <p className="text-[10px] sm:text-xs text-gray-200">
         Wood-Pressed
       </p>
     </div>
@@ -606,19 +612,19 @@ crafted using traditional methods.
 
   {/* Premium Quality */}
   <div className="
+    min-w-0
+    min-h-[76px]
     bg-white/10
     backdrop-blur-md
     border border-white/20
     rounded-xl
     sm:rounded-2xl
-    p-3
+    p-2.5
     sm:p-3.5
     flex
     items-center
     gap-2
     sm:gap-3
-    col-span-2
-    md:col-span-1
   ">
     <div className="
       w-9 h-9
@@ -632,10 +638,10 @@ crafted using traditional methods.
     </div>
 
     <div className="min-w-0">
-      <p className="font-bold text-white text-xs sm:text-sm whitespace-nowrap">
+      <p className="font-bold text-white text-xs sm:text-sm">
         Premium Quality
       </p>
-      <p className="text-[10px] sm:text-xs text-gray-200 whitespace-nowrap">
+      <p className="text-[10px] sm:text-xs text-gray-200">
         Quality-Focused
       </p>
     </div>
