@@ -681,7 +681,7 @@ Crafted with care for healthier living.
   </Link>
 
   {/* YouTube */}
-  <Link
+  {/* <Link
     href="https://youtube.com"
     target="_blank"
     className="
@@ -699,7 +699,7 @@ Crafted with care for healthier living.
     "
   >
     <Youtube size={18} />
-  </Link>
+  </Link> */}
 
 </div>
           </div>
