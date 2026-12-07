@@ -350,7 +350,7 @@ export function CategoriesSection() {
 <section
   id="categories"
   className="
-    scroll-mt-24
+    scroll-mt-28
 sm:scroll-mt-18
 lg:scroll-mt-28
     py-12
