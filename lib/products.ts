@@ -553,7 +553,7 @@ export const products: Product[] = [
 
 {
   id: '29',
-  name: 'grapes',
+  name: 'raisins',
   description: 'Naturally sweet dried grapes, also known as raisins, with a soft, chewy texture. A delicious snack that provides natural energy, dietary fibre, and essential minerals.',
   variants: [
     { unit: '1kg', price: 400 },
