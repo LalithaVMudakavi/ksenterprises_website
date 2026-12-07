@@ -23,7 +23,7 @@
 //           <div className="mb-10">
 //             <p className="text-base md:text-lg leading-8 text-muted-foreground">
 //               These Terms of Service (“Terms”) govern your access to and use
-//               of the Anveshan Farm website, products, and services. By
+//               of the KS Enterprises website, products, and services. By
 //               accessing or using our services, you agree to be bound by these
 //               Terms.
 //             </p>
@@ -35,7 +35,7 @@
 //                 1. Products and services
 //               </h2>
 //               <p className="text-muted-foreground leading-8">
-//                 Anveshan Farm offers food and consumable products through this
+//                 KS Enterprises offers food and consumable products through this
 //                 website. Product descriptions and images are provided to help
 //                 you make an informed purchase. Natural products may have
 //                 variations in colour, aroma, texture, consistency, or taste
@@ -63,7 +63,7 @@
 //                 By placing an order, you confirm that the billing, shipping,
 //                 and payment information you provide is accurate and that you
 //                 are authorized to use the selected payment method. An order
-//                 confirmation acknowledges receipt of your order; Anveshan
+//                 confirmation acknowledges receipt of your order; KS Enterprises
 //                 reserves the right to refuse or cancel an order for reasons
 //                 including non-availability of stock, pricing or listing errors,
 //                 or issues with the personal or financial details provided.
@@ -98,7 +98,7 @@
 //               </h2>
 //               <p className="text-muted-foreground leading-8">
 //                 Website content, product information, trademarks, graphics,
-//                 logos, and other materials are owned by Anveshan Farm or its
+//                 logos, and other materials are owned by KS Enterprises or its
 //                 licensors. You may not copy, reproduce, distribute, modify, or
 //                 use these materials without prior written consent.
 //               </p>
@@ -109,8 +109,8 @@
 //                 6. Limitation of liability
 //               </h2>
 //               <p className="text-muted-foreground leading-8">
-//                 To the maximum extent permitted by applicable law, Anveshan
-//                 Farm is not liable for indirect, incidental, special, or
+//                 To the maximum extent permitted by applicable law, KS Enterprises
+//                 is not liable for indirect, incidental, special, or
 //                 consequential damages arising from your use of the website or
 //                 products. Nothing in these Terms limits liability where such
 //                 limitation is prohibited by law.
@@ -269,7 +269,7 @@ export default function TermsPage() {
                 By placing an order, you confirm that the billing, shipping,
                 and payment information you provide is accurate and that you
                 are authorized to use the selected payment method. An order
-                confirmation acknowledges receipt of your order; Anveshan
+                confirmation acknowledges receipt of your order; KS Enterprises
                 reserves the right to refuse or cancel an order for reasons
                 including non-availability of stock, pricing or listing errors,
                 or issues with the personal or financial details provided.
@@ -321,7 +321,7 @@ export default function TermsPage() {
               </h2>
 
               <p className="text-muted-foreground leading-8">
-                To the maximum extent permitted by applicable law, Anveshan
+                To the maximum extent permitted by applicable law, KS Enterprises
                 Farm is not liable for indirect, incidental, special, or
                 consequential damages arising from your use of the website or
                 products. Nothing in these Terms limits liability where such
