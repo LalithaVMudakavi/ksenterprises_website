@@ -327,12 +327,12 @@ import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
 
 const categoryImages: Record<string, string> = {
-  oils: '/images/categories/wood-pressed-oils.png',
-  ghee: '/images/categories/ghee.png',
-  honey: '/images/categories/honey.png',
-  'healthy-foods': '/images/categories/healthy-foods.png',
-  butter: '/images/categories/butter.png',
-  'dry-fruits': '/images/categories/dry-fruits.png',
+  oils: '/images/categories/wood-pressed-oils.webp',
+  ghee: '/images/categories/ghee.webp',
+  honey: '/images/categories/honey.webp',
+  'healthy-foods': '/images/categories/healthy-foods.webp',
+  butter: '/images/categories/butter.webp',
+  'dry-fruits': '/images/categories/dry-fruits.webp',
 }
 
 const categoryDescriptions: Record<string, string> = {
