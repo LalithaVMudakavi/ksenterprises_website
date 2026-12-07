@@ -400,7 +400,8 @@ export function CategoriesSection() {
                     {label}
                   </h3>
 
-                  <p className="mt-1 hidden text-sm leading-5 text-muted-foreground sm:block">
+                  {/* <p className="mt-1 hidden text-sm leading-5 text-muted-foreground sm:block"> */}
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground sm:text-sm">
                     {categoryDescriptions[key]}
                   </p>
                 </div>
