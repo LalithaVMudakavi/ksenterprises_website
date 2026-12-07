@@ -282,7 +282,7 @@ const faqs = [
   {
     question: 'What is your return policy?',
     answer:
-      "We offer a 30-day money-back guarantee. If you're not satisfied with any product, you can return it for a full refund.",
+      "We offer a  48 hours money-back guarantee. If you're not satisfied with any product, you can return it for a full refund.",
   },
   {
     question: 'How should I store these products?',
@@ -439,7 +439,7 @@ export default function FAQPage() {
               </p>
 
               <p className="font-medium text-foreground break-all">
-                support@organichealth.com
+               support@ksenterprises.com
               </p>
             </div>
 
@@ -458,7 +458,7 @@ export default function FAQPage() {
               </p>
 
               <p className="font-medium text-foreground">
-                +91 (123) 456-7890
+                +91 9141062999
               </p>
             </div>
 

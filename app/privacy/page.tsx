@@ -278,14 +278,14 @@ export default function PrivacyPage() {
 
         <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto">
           This Privacy Policy describes how your personal information is
-          collected, used, and shared when you visit or make a purchase from{' '}
-          <a
+          collected, used, and shared when you visit or make a purchase from the website.
+          {/* <a
             href="https://www.ksenterprises.com"
             className="text-primary underline"
           >
             www.ksenterprises.com
-          </a>{' '}
-          (the “Site”).
+          </a>{' '} */}
+          {/* (the “ www.ksenterprises.com”). */}
         </p>
       </motion.section>
 

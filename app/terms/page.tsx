@@ -137,7 +137,7 @@
 //                 If you have any questions regarding these Terms of Service,
 //                 please contact our Customer Support team at{' '}
 //                 <a
-//                   href="mailto:customer@ksenterprises.com"
+//                   href="mailto: support@ksenterprises.com"
 //                   className="text-primary underline"
 //                 >
 //                  support@ksenterprises.com
@@ -222,7 +222,7 @@ export default function TermsPage() {
           <div className="mb-10">
             <p className="text-base md:text-lg leading-8 text-muted-foreground">
               These Terms of Service (“Terms”) govern your access to and use
-              of the Anveshan Farm website, products, and services. By
+              of the KS Enterprises website, products, and services. By
               accessing or using our services, you agree to be bound by these
               Terms.
             </p>
@@ -237,7 +237,7 @@ export default function TermsPage() {
               </h2>
 
               <p className="text-muted-foreground leading-8">
-                Anveshan Farm offers food and consumable products through this
+                KS Enterprises offers food and consumable products through this
                 website. Product descriptions and images are provided to help
                 you make an informed purchase. Natural products may have
                 variations in colour, aroma, texture, consistency, or taste
@@ -308,7 +308,7 @@ export default function TermsPage() {
 
               <p className="text-muted-foreground leading-8">
                 Website content, product information, trademarks, graphics,
-                logos, and other materials are owned by Anveshan Farm or its
+                logos, and other materials are owned by KS Enterprises or its
                 licensors. You may not copy, reproduce, distribute, modify, or
                 use these materials without prior written consent.
               </p>
@@ -353,7 +353,7 @@ export default function TermsPage() {
                 If you have any questions regarding these Terms of Service,
                 please contact our Customer Support team at{' '}
                 <a
-                  href="mailto:customer@ksenterprises.com"
+                  href="mailto: support@ksenterprises.com"
                   className="text-primary underline"
                 >
                   support@ksenterprises.com
