@@ -299,6 +299,9 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
+import Image from 'next/image'
+import { Award, CookingPot, Leaf } from 'lucide-react'
+
 
 const fadeUp = {
   hidden: {
@@ -338,12 +341,24 @@ export function Hero() {
     >
 
       {/* Background Image */}
-      <div
+      {/* <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
           backgroundImage: `url('/images/hero-image.png')`,
         }}
-      />
+      /> */}
+
+      {/* Optimized Background Image */}
+<div className="absolute inset-0">
+  <Image
+    src="/images/hero-image.png"
+    alt="KS Enterprises wood-pressed oils and natural food products"
+    fill
+    priority
+    sizes="(max-width: 768px) 100vw, 100vw"
+    className="object-cover object-center"
+  />
+</div>
 
       {/* Overlay */}
       <div className="
@@ -429,8 +444,8 @@ export function Hero() {
             ">
               Wood-pressed oils, pure ghee, raw honey,
               and Ayurvedic wellness products.
-              100% organic, chemical-free,
-              and traditionally crafted.
+             Made with natural ingredients and
+crafted using traditional methods.
             </p>
 
             {/* BUTTONS */}
@@ -507,131 +522,127 @@ export function Hero() {
             </div>
 
             {/* TRUST CARDS */}
-            <div className="
-              grid
-              grid-cols-2
-              md:grid-cols-3
-              gap-3
-              sm:gap-4
-              mt-6
-              sm:mt-8
-              max-w-2xl
-            ">
+       {/* TRUST CARDS */}
+<div className="
+  grid
+  grid-cols-2
+  md:grid-cols-3
+  gap-3
+  sm:gap-4
+  mt-6
+  sm:mt-8
+  max-w-2xl
+">
 
-              {/* Organic */}
-              <div className="
-                bg-white/10
-                backdrop-blur-md
-                border border-white/20
-                rounded-xl
-                sm:rounded-2xl
-                p-3
-                sm:p-3.5
-                flex
-                items-center
-                gap-2
-                sm:gap-3
-              ">
-                <div className="
-                  w-9 h-9
-                  sm:w-11 sm:h-11
-                  shrink-0
-                  rounded-xl
-                  bg-white/10
-                  flex items-center justify-center
-                  text-lg
-                  sm:text-xl
-                ">
-                  🌿
-                </div>
+  {/* Natural Ingredients */}
+  <div className="
+    bg-white/10
+    backdrop-blur-md
+    border border-white/20
+    rounded-xl
+    sm:rounded-2xl
+    p-3
+    sm:p-3.5
+    flex
+    items-center
+    gap-2
+    sm:gap-3
+  ">
+    <div className="
+      w-9 h-9
+      sm:w-11 sm:h-11
+      shrink-0
+      rounded-xl
+      bg-white/10
+      flex items-center justify-center
+    ">
+      <Leaf className="w-5 h-5 sm:w-6 sm:h-6 text-[#f3df9b]" />
+    </div>
 
-                <div className="min-w-0">
-                  <p className="font-bold text-white text-xs sm:text-sm">
-                    100% Organic
-                  </p>
-                  <p className="text-[10px] sm:text-xs text-gray-200">
-                    Pure & Natural
-                  </p>
-                </div>
-              </div>
+    <div className="min-w-0">
+      <p className="font-bold text-white text-xs sm:text-sm whitespace-nowrap">
+        Natural Oils
+      </p>
+      <p className="text-[10px] sm:text-xs text-gray-200 whitespace-nowrap">
+        Selected Ingredients
+      </p>
+    </div>
+  </div>
 
-              {/* Chemical Free */}
-              <div className="
-                bg-white/10
-                backdrop-blur-md
-                border border-white/20
-                rounded-xl
-                sm:rounded-2xl
-                p-3
-                sm:p-3.5
-                flex
-                items-center
-                gap-2
-                sm:gap-3
-              ">
-                <div className="
-                  w-9 h-9
-                  sm:w-11 sm:h-11
-                  shrink-0
-                  rounded-xl
-                  bg-white/10
-                  flex items-center justify-center
-                  text-lg
-                  sm:text-xl
-                ">
-                  🔬
-                </div>
+  {/* Traditional Processing */}
+  <div className="
+    bg-white/10
+    backdrop-blur-md
+    border border-white/20
+    rounded-xl
+    sm:rounded-2xl
+    p-3
+    sm:p-3.5
+    flex
+    items-center
+    gap-2
+    sm:gap-3
+  ">
+    <div className="
+      w-9 h-9
+      sm:w-11 sm:h-11
+      shrink-0
+      rounded-xl
+      bg-white/10
+      flex items-center justify-center
+    ">
+      <CookingPot className="w-5 h-5 sm:w-6 sm:h-6 text-[#f3df9b]" />
+    </div>
 
-                <div className="min-w-0">
-                  <p className="font-bold text-white text-xs sm:text-sm">
-                    Chemical-Free
-                  </p>
-                  <p className="text-[10px] sm:text-xs text-gray-200">
-                    Safe & Healthy
-                  </p>
-                </div>
-              </div>
+    <div className="min-w-0">
+      <p className="font-bold text-white text-xs sm:text-sm whitespace-nowrap">
+        Traditional
+      </p>
+      <p className="text-[10px] sm:text-xs text-gray-200 whitespace-nowrap">
+        Wood-Pressed
+      </p>
+    </div>
+  </div>
 
-              {/* Quality */}
-              <div className="
-                bg-white/10
-                backdrop-blur-md
-                border border-white/20
-                rounded-xl
-                sm:rounded-2xl
-                p-3
-                sm:p-3.5
-                flex
-                items-center
-                gap-2
-                sm:gap-3
-                col-span-2
-                md:col-span-1
-              ">
-                <div className="
-                  w-9 h-9
-                  sm:w-11 sm:h-11
-                  shrink-0
-                  rounded-xl
-                  bg-white/10
-                  flex items-center justify-center
-                  text-lg
-                  sm:text-xl
-                ">
-                  🏆
-                </div>
+  {/* Premium Quality */}
+  <div className="
+    bg-white/10
+    backdrop-blur-md
+    border border-white/20
+    rounded-xl
+    sm:rounded-2xl
+    p-3
+    sm:p-3.5
+    flex
+    items-center
+    gap-2
+    sm:gap-3
+    col-span-2
+    md:col-span-1
+  ">
+    <div className="
+      w-9 h-9
+      sm:w-11 sm:h-11
+      shrink-0
+      rounded-xl
+      bg-white/10
+      flex items-center justify-center
+    ">
+      <Award className="w-5 h-5 sm:w-6 sm:h-6 text-[#f3df9b]" />
+    </div>
 
-                <div className="min-w-0">
-                  <p className="font-bold text-white text-xs sm:text-sm">
-                    Certified Grade
-                  </p>
-                  <p className="text-[10px] sm:text-xs text-gray-200">
-                    Premium Quality
-                  </p>
-                </div>
-              </div>
+    <div className="min-w-0">
+      <p className="font-bold text-white text-xs sm:text-sm whitespace-nowrap">
+        Premium Quality
+      </p>
+      <p className="text-[10px] sm:text-xs text-gray-200 whitespace-nowrap">
+        Quality-Focused
+      </p>
+    </div>
+  </div>
 
-            </div>
+</div>
+
           </div>
         </div>
       </div>

@@ -322,10 +322,10 @@ export default function TermsPage() {
 
               <p className="text-muted-foreground leading-8">
                 To the maximum extent permitted by applicable law, KS Enterprises
-                Farm is not liable for indirect, incidental, special, or
-                consequential damages arising from your use of the website or
-                products. Nothing in these Terms limits liability where such
-                limitation is prohibited by law.
+is not liable for indirect, incidental, special, or consequential
+damages arising from your use of the website or products.
+Nothing in these Terms limits liability where such limitation
+is prohibited by law.
               </p>
             </section>
 
@@ -353,7 +353,7 @@ export default function TermsPage() {
                 If you have any questions regarding these Terms of Service,
                 please contact our Customer Support team at{' '}
                 <a
-                  href="mailto: support@ksenterprises.com"
+                  href="mailto:support@ksenterprises.com"
                   className="text-primary underline"
                 >
                   support@ksenterprises.com
