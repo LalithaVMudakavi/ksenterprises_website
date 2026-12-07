@@ -355,7 +355,7 @@ export function Hero() {
     alt="KS Enterprises wood-pressed oils and natural food products"
     fill
     priority
-    sizes="(max-width: 768px) 100vw, 100vw"
+   sizes="(max-width: 768px) 100vw, (max-width: 1280px) 90vw, 1200px"
     className="object-cover object-center"
   />
 </div>
