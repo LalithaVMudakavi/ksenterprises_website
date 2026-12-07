@@ -350,9 +350,9 @@ export function CategoriesSection() {
 <section
   id="categories"
   className="
-    scroll-mt-28
-sm:scroll-mt-43
-lg:scroll-mt-20
+    scroll-mt-[330px]
+    sm:scroll-mt-[300px]
+    lg:scroll-mt-20
     py-12
     sm:py-16
   "
@@ -394,7 +394,7 @@ lg:scroll-mt-20
 
               
 
-              {/* <div className="flex flex-1 items-center justify-between gap-2 p-3 sm:p-5">
+              <div className="flex flex-1 items-center justify-between gap-2 p-3 sm:p-5">
                 <div className="min-w-0">
                   <h3 className="truncate text-sm font-bold text-foreground sm:text-lg">
                     {label}
@@ -411,48 +411,7 @@ lg:scroll-mt-20
                     className="size-4"
                   />
                 </span>
-              </div> */}
-
-              <div className="flex flex-1 items-center justify-between gap-2 p-3 sm:p-5">
-  <div className="min-w-0 flex-1">
-
-    {/* Category Name */}
-    <h3 className="text-sm font-bold leading-tight text-foreground sm:text-lg">
-      {label}
-    </h3>
-
-    {/* Category Description - Visible on All Devices */}
-    <p className="
-      mt-1
-      text-[10px]
-      leading-4
-      text-muted-foreground
-      line-clamp-2
-      sm:text-sm
-      sm:leading-5
-    ">
-      {categoryDescriptions[key]}
-    </p>
-
-  </div>
-
-  {/* Arrow Icon */}
-  <span className="
-    flex size-8 shrink-0
-    items-center justify-center
-    rounded-full
-    bg-primary/8
-    text-primary
-    transition-all
-    group-hover:bg-primary
-    group-hover:text-primary-foreground
-  ">
-    <ArrowUpRight
-      aria-hidden="true"
-      className="size-4"
-    />
-  </span>
-</div>
+              </div>
             </div>
           </Link>
         ))}
