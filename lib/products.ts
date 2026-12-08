@@ -39,9 +39,9 @@ export const products: Product[] = [
     description: 'Pure cold-extracted badam (almond) oil rich in vitamin E and healthy nutrients. Suitable for cooking, skincare, and hair care.',
 
      variants: [
-    { unit: '1L', price: 3000 },
-    { unit: '500ML', price: 1500 },
-    { unit: '200ML', price: 500 },
+    { unit: '1L', price: 5000 },
+    { unit: '500ML', price: 2500 },
+    { unit: '200ML', price: 1250 },
   ],
 
     image: '/images/woodpressed-oils/badam-oil.png',
