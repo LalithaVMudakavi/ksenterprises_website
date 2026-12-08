@@ -640,7 +640,7 @@ Crafted with care for healthier living.
 
   {/* Instagram */}
   <Link
-    href="https://instagram.com"
+    href="https://www.instagram.com/kswoodpressedoil?hvrq=MXFjbzV0aDI3czg3Yw%3D%3D"
     target="_blank"
     className="
       w-10
