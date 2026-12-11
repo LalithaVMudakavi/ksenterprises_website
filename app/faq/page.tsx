@@ -439,7 +439,7 @@ export default function FAQPage() {
               </p>
 
               <p className="font-medium text-foreground break-all">
-               support@ksenterprises.com
+               support@kswoodpressedoil.com
               </p>
             </div>
 

@@ -602,7 +602,7 @@ border-white/10
 "
 >
                 <Mail size={18} className="text-[#f6d365] shrink-0 mt-1"  />
-                <p>support@ksenterprises.com</p>
+                <p>support@kswoodpressedoil.com</p>
               </div>
             </div>
           </div>

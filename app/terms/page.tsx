@@ -353,10 +353,10 @@ is prohibited by law.
                 If you have any questions regarding these Terms of Service,
                 please contact our Customer Support team at{' '}
                 <a
-                  href="mailto:support@ksenterprises.com"
+                  href="mailto:support@kswoodpressedoil.com"
                   className="text-primary underline"
                 >
-                  support@ksenterprises.com
+                  support@kswoodpressedoil.com
                 </a>
                 .
               </p>

@@ -523,7 +523,7 @@ export default function PrivacyPage() {
                   href="mailto:leagal@anveshan.farm"
                   className="text-primary underline"
                 >
-                  support@ksenterprises.com
+                  support@kswoodpressedoil.com
                 </a>
               </p>
 

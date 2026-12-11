@@ -196,10 +196,10 @@ export default function ShippingPage() {
                   <strong className="text-foreground">Email:</strong>
 
                   <a
-                    href="mailto:support@ksenterprises.com"
+                    href="mailto:support@kswoodpressedoil.com"
                     className="text-primary underline"
                   >
-                    support@ksenterprises.com
+                   support@kswoodpressedoil.com
                   </a>
                 </p>
 

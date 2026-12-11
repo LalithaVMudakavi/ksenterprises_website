@@ -690,20 +690,183 @@
 
 
 
+// import { NextResponse } from 'next/server'
+
+// export const runtime = 'nodejs'
+
+// function validateWhatsAppNumber(
+//   phone: string,
+//   label: string
+// ): string {
+//   const normalized = phone.trim()
+
+// if (!/^whatsapp:\+\d{8,15}$/.test(normalized)) {
+//     throw new Error(
+//       `Invalid ${label} WhatsApp number. Use whatsapp:+countrycode format.`
+//     )
+//   }
+
+//   return normalized
+// }
+
+// export async function POST(req: Request) {
+//   try {
+//     const order = await req.json()
+
+//     // Validate order data.
+//     if (
+//       !order ||
+//       typeof order.id !== 'string' ||
+//       typeof order.createdAt !== 'string' ||
+//       !order.customer ||
+//       typeof order.customer.name !== 'string' ||
+//       typeof order.customer.email !== 'string' ||
+//       !Array.isArray(order.items) ||
+//       order.items.length === 0 ||
+//       !order.pricing ||
+//       !Number.isFinite(Number(order.pricing.total)) ||
+//       !order.address
+//     ) {
+//       return NextResponse.json(
+//         {
+//           success: false,
+//           message: 'Invalid order data.',
+//         },
+//         { status: 400 }
+//       )
+//     }
+
+//     const requiredEnv = [
+//       'TWILIO_ACCOUNT_SID',
+//       'TWILIO_AUTH_TOKEN',
+//       'TWILIO_WHATSAPP_FROM',
+//       'TWILIO_WHATSAPP_TO',
+//       'TWILIO_WHATSAPP_CONTENT_SID',
+//     ]
+
+//     const missing = requiredEnv.filter(
+//       (key) => !process.env[key]?.trim()
+//     )
+
+//     if (missing.length > 0) {
+//       console.error('Missing environment variables:', missing)
+
+//       return NextResponse.json(
+//         {
+//           success: false,
+//           message: 'Twilio configuration is incomplete.',
+//         },
+//         { status: 500 }
+//       )
+//     }
+
+//     const sender = validateWhatsAppNumber(
+//       process.env.TWILIO_WHATSAPP_FROM!,
+//       'Twilio sender'
+//     )
+
+//     const ownerPhone = validateWhatsAppNumber(
+//       process.env.TWILIO_WHATSAPP_TO!,
+//       'owner'
+//     )
+
+//     // Send the existing Twilio template to the owner.
+//     const accountSid = process.env.TWILIO_ACCOUNT_SID!
+//     const authToken = process.env.TWILIO_AUTH_TOKEN!
+//     const contentSid = process.env.TWILIO_WHATSAPP_CONTENT_SID!
+
+//     const params = new URLSearchParams({
+//       From: sender,
+//       To: ownerPhone,
+//       ContentSid: contentSid,
+//     })
+
+//   const response = await fetch(
+//  `https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Messages.json`,
+//   {
+//     method: 'POST',
+//     headers: {
+//       Authorization:
+//         `Basic ${Buffer.from(
+//           `${accountSid}:${authToken}`
+//         ).toString('base64')}`,
+//       'Content-Type': 'application/x-www-form-urlencoded',
+//     },
+//     body: params.toString(),
+//     cache: 'no-store',
+//   }
+// )
+
+//     const result = await response.json()
+
+//    if (!response.ok) {
+//   console.error('TWILIO FAILURE DETAILS:', {
+//     httpStatus: response.status,
+//     twilioCode: result.code,
+//     twilioMessage: result.message,
+//     moreInfo: result.more_info,
+//   })
+
+//   return NextResponse.json(
+//     {
+//       success: false,
+//       message: 'Owner WhatsApp notification failed.',
+//       orderId: order.id,
+//       twilioCode: result.code,
+//       notifications: {
+//         customer: 'skipped',
+//         owner: 'failed',
+//       },
+//     },
+//     { status: 502 }
+//   )
+// }
+
+//     console.log(
+//       'Owner WhatsApp notification accepted:',
+//       result.sid
+//     )
+
+//     return NextResponse.json({
+//       success: true,
+//       message: 'Owner WhatsApp notification sent.',
+//       orderId: order.id,
+//       notifications: {
+//         customer: 'skipped',
+//         owner: 'sent',
+//       },
+//       messageSids: {
+//         customer: null,
+//         owner: result.sid,
+//       },
+//     })
+
+//   } catch (error) {
+//     console.error('WhatsApp notification route error:', error)
+
+//     return NextResponse.json(
+//       {
+//         success: false,
+//         message: 'Unable to process order.',
+//       },
+//       { status: 500 }
+//     )
+//   }
+// }
+
+
+
+
 import { NextResponse } from 'next/server'
+import clientPromise from '@/lib/mongodb'
 
 export const runtime = 'nodejs'
 
-function validateWhatsAppNumber(
-  phone: string,
-  label: string
-): string {
+function validateWhatsAppNumber(phone: string, label: string): string {
   const normalized = phone.trim()
 
-if (!/^whatsapp:\+\d{8,15}$/.test(normalized)) {
-    throw new Error(
-      `Invalid ${label} WhatsApp number. Use whatsapp:+countrycode format.`
-    )
+  if (!/^whatsapp:\+\d{8,15}$/.test(normalized)) {
+    throw new Error(`Invalid ${label} WhatsApp number.`)
   }
 
   return normalized
@@ -728,126 +891,139 @@ export async function POST(req: Request) {
       !order.address
     ) {
       return NextResponse.json(
-        {
-          success: false,
-          message: 'Invalid order data.',
-        },
+        { success: false, saved: false, message: 'Invalid order data.' },
         { status: 400 }
       )
     }
 
-    const requiredEnv = [
-      'TWILIO_ACCOUNT_SID',
-      'TWILIO_AUTH_TOKEN',
-      'TWILIO_WHATSAPP_FROM',
-      'TWILIO_WHATSAPP_TO',
-      'TWILIO_WHATSAPP_CONTENT_SID',
-    ]
+    // 1. Save the order in MongoDB first.
+    const client = await clientPromise
+    const db = client.db(process.env.MONGODB_DB)
+    const ordersCollection = db.collection('orders')
 
-    const missing = requiredEnv.filter(
-      (key) => !process.env[key]?.trim()
-    )
+    // Prevent duplicate order IDs.
+    await ordersCollection.createIndex({ id: 1 }, { unique: true })
 
-    if (missing.length > 0) {
-      console.error('Missing environment variables:', missing)
-
-      return NextResponse.json(
-        {
-          success: false,
-          message: 'Twilio configuration is incomplete.',
-        },
-        { status: 500 }
-      )
-    }
-
-    const sender = validateWhatsAppNumber(
-      process.env.TWILIO_WHATSAPP_FROM!,
-      'Twilio sender'
-    )
-
-    const ownerPhone = validateWhatsAppNumber(
-      process.env.TWILIO_WHATSAPP_TO!,
-      'owner'
-    )
-
-    // Send the existing Twilio template to the owner.
-    const accountSid = process.env.TWILIO_ACCOUNT_SID!
-    const authToken = process.env.TWILIO_AUTH_TOKEN!
-    const contentSid = process.env.TWILIO_WHATSAPP_CONTENT_SID!
-
-    const params = new URLSearchParams({
-      From: sender,
-      To: ownerPhone,
-      ContentSid: contentSid,
+    const existingOrder = await ordersCollection.findOne({
+      id: order.id,
     })
 
-  const response = await fetch(
- `https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Messages.json`,
-  {
-    method: 'POST',
-    headers: {
-      Authorization:
-        `Basic ${Buffer.from(
-          `${accountSid}:${authToken}`
-        ).toString('base64')}`,
-      'Content-Type': 'application/x-www-form-urlencoded',
-    },
-    body: params.toString(),
-    cache: 'no-store',
-  }
-)
+    if (!existingOrder) {
+      await ordersCollection.insertOne({
+        ...order,
+        savedAt: new Date(),
+      })
+    }
 
-    const result = await response.json()
+    console.log('Order saved in MongoDB:', order.id)
 
-   if (!response.ok) {
-  console.error('TWILIO FAILURE DETAILS:', {
-    httpStatus: response.status,
-    twilioCode: result.code,
-    twilioMessage: result.message,
-    moreInfo: result.more_info,
-  })
+    // 2. Attempt WhatsApp notification separately.
+    // A Twilio failure must not undo the database save.
+    let ownerStatus = 'skipped'
+    let messageSid: string | null = null
+    let notificationError: string | null = null
 
-  return NextResponse.json(
-    {
-      success: false,
-      message: 'Owner WhatsApp notification failed.',
-      orderId: order.id,
-      twilioCode: result.code,
-      notifications: {
-        customer: 'skipped',
-        owner: 'failed',
-      },
-    },
-    { status: 502 }
-  )
-}
+    try {
+      const requiredEnv = [
+        'TWILIO_ACCOUNT_SID',
+        'TWILIO_AUTH_TOKEN',
+        'TWILIO_WHATSAPP_FROM',
+        'TWILIO_WHATSAPP_TO',
+        'TWILIO_WHATSAPP_CONTENT_SID',
+      ]
 
-    console.log(
-      'Owner WhatsApp notification accepted:',
-      result.sid
-    )
+      const missing = requiredEnv.filter(
+        (key) => !process.env[key]?.trim()
+      )
 
+      if (missing.length > 0) {
+        throw new Error(
+          `Missing Twilio configuration: ${missing.join(', ')}`
+        )
+      }
+
+      const sender = validateWhatsAppNumber(
+        process.env.TWILIO_WHATSAPP_FROM!,
+        'Twilio sender'
+      )
+
+      const ownerPhone = validateWhatsAppNumber(
+        process.env.TWILIO_WHATSAPP_TO!,
+        'owner'
+      )
+
+      const accountSid = process.env.TWILIO_ACCOUNT_SID!
+      const authToken = process.env.TWILIO_AUTH_TOKEN!
+      const contentSid = process.env.TWILIO_WHATSAPP_CONTENT_SID!
+
+      const params = new URLSearchParams({
+        From: sender,
+        To: ownerPhone,
+        ContentSid: contentSid,
+      })
+
+      const response = await fetch(
+        `https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Messages.json`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization:
+              `Basic ${Buffer.from(
+                `${accountSid}:${authToken}`
+              ).toString('base64')}`,
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: params.toString(),
+          cache: 'no-store',
+        }
+      )
+
+      const result = await response.json()
+
+      if (!response.ok) {
+        throw new Error(
+          `Twilio error ${result.code}: ${result.message}`
+        )
+      }
+
+      ownerStatus = 'sent'
+      messageSid = result.sid
+
+      console.log('Owner WhatsApp notification accepted:', result.sid)
+    } catch (error) {
+      ownerStatus = 'failed'
+      notificationError =
+        error instanceof Error ? error.message : 'Notification failed'
+
+      console.error('WhatsApp notification failed:', notificationError)
+    }
+
+    // 3. Return success because the order is safely stored.
     return NextResponse.json({
       success: true,
-      message: 'Owner WhatsApp notification sent.',
+      saved: true,
+      message: existingOrder
+        ? 'Order already exists in MongoDB.'
+        : 'Order saved successfully in MongoDB.',
       orderId: order.id,
       notifications: {
         customer: 'skipped',
-        owner: 'sent',
+        owner: ownerStatus,
       },
       messageSids: {
         customer: null,
-        owner: result.sid,
+        owner: messageSid,
       },
+      notificationError,
     })
-
   } catch (error) {
-    console.error('WhatsApp notification route error:', error)
+    console.error('Order processing error:', error)
 
     return NextResponse.json(
       {
         success: false,
-        message: 'Unable to process order.',
+        saved: false,
+        message: 'Unable to save order in MongoDB.',
       },
       { status: 500 }
     )

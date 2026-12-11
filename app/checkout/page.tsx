@@ -210,51 +210,55 @@ const handlePlaceOrder = async () => {
     }
 
     // Save the order before attempting notifications.
-    const storedOrders = JSON.parse(
-      localStorage.getItem('orders') || '[]'
-    )
+  
+    // 1. Save the order through the backend API.
+    const response = await fetch('/api/place-order', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(newOrder),
+    })
 
-    if (!Array.isArray(storedOrders)) {
-      throw new Error('Stored orders data is invalid.')
+    const result = await response.json()
+
+    if (!response.ok || !result.success || !result.saved) {
+      throw new Error(
+        result.message || 'Unable to save order in MongoDB.'
+      )
     }
 
-    localStorage.setItem(
-      'orders',
-      JSON.stringify([newOrder, ...storedOrders])
-    )
+    console.log('Order successfully saved in MongoDB:', result.orderId)
 
-    // Show confirmation independently of WhatsApp delivery.
+    // 2. Keep a local browser copy for the existing orders page.
+    try {
+      const storedOrders = JSON.parse(
+        localStorage.getItem('orders') || '[]'
+      )
+
+      if (Array.isArray(storedOrders)) {
+        localStorage.setItem(
+          'orders',
+          JSON.stringify([newOrder, ...storedOrders])
+        )
+      }
+    } catch (storageError) {
+      console.warn('Unable to save local order copy:', storageError)
+    }
+
+    // 3. Show confirmation after MongoDB save succeeds.
     setOrderNumber(newOrderId)
     setOrderItems(snapshotItems)
     setOrderSummary(snapshotSummary)
+
     clearCart()
     setStep('confirmation')
 
-    try {
-      const response = await fetch('/api/place-order', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(newOrder),
-      })
-
-      const result = await response.json()
-
-      if (!response.ok || !result.success) {
-        console.error('Order notification API failed:', result)
-      } else if (
-        result.notifications &&
-       Object.values(result.notifications).some(
-  (status) => status === 'failed'
-)
-      ) {
-        console.warn('One or more WhatsApp notifications failed:', result)
-      }
-    } catch (notificationError) {
-      console.error(
-        'WhatsApp notification request failed:',
-        notificationError
+    // 4. WhatsApp status is independent of order saving.
+    if (result.notifications?.owner === 'failed') {
+      console.warn(
+        'Order saved, but owner WhatsApp notification failed:',
+        result.notificationError
       )
     }
   } catch (error) {
