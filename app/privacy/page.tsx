@@ -218,7 +218,7 @@
 //                   href="mailto:leagal@anveshan.farm"
 //                   className="text-primary underline"
 //                 >
-//                   support@ksenterprises.com
+//                   support@kswoodpressedoils.com
 //                 </a>
 //               </p>
 //               <address className="mt-4 not-italic text-foreground">
