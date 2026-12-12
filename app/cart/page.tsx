@@ -52,7 +52,8 @@ const total = subtotal + shipping
             {/* Cart items */}
             <div className="divide-y divide-border">
               {cartItems.map((item) => (
-                <div key={item.id}
+                // <div key={item.id}
+                <div key={`${item.id}-${item.selectedVariant?.unit ?? item.variants?.[0]?.unit ?? ''}`}
                 className="px-5 sm:px-6 py-6 transition-all">
                  <div className="grid grid-cols-1 md:grid-cols-[1.5fr_120px_140px_120px_50px] gap-5 items-center">
                     {/* Product info */}
@@ -88,7 +89,13 @@ const total = subtotal + shipping
                     {/* Quantity */}
                     <div className="flex items-center border border-border rounded-2xl overflow-hidden w-fit bg-background shadow-sm">
                       <button
-                        onClick={() => updateQuantity(item.id, item.cartQuantity - 1)}
+                       onClick={() =>
+  updateQuantity(
+    item.id,
+    item.selectedVariant?.unit ?? item.variants?.[0]?.unit ?? '',
+    item.cartQuantity - 1
+  )
+}
                        className="h-9 w-9 flex items-center justify-center hover:bg-secondary transition-colors"
                       >
                         <Minus size={16} />
@@ -97,7 +104,13 @@ const total = subtotal + shipping
                         {item.cartQuantity}
                       </span>
                       <button
-                        onClick={() => updateQuantity(item.id, item.cartQuantity + 1)}
+                      onClick={() =>
+  updateQuantity(
+    item.id,
+    item.selectedVariant?.unit ?? item.variants?.[0]?.unit ?? '',
+    item.cartQuantity + 1
+  )
+}
                         className="h-9 w-9 flex items-center justify-center hover:bg-secondary transition-colors"
                       >
                         <Plus size={16} />
@@ -112,7 +125,12 @@ const total = subtotal + shipping
                     {/* Remove button */}
                     <div className="flex justify-end">
                       <button
-                        onClick={() => removeFromCart(item.id)}
+                       onClick={() =>
+  removeFromCart(
+    item.id,
+    item.selectedVariant?.unit ?? item.variants?.[0]?.unit ?? ''
+  )
+}
                         className="h-10 w-10 flex items-center justify-center hover:bg-destructive/10 rounded-xl transition-colors text-destructive"
                         aria-label="Remove from cart"
                       >

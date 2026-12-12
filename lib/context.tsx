@@ -6,8 +6,11 @@ import { CartItem, Product, ProductVariant, } from './types'
 interface CartContextType {
   cartItems: CartItem[]
   addToCart: (product: Product & {selectedVariant?: ProductVariant},quantity: number) => void
-  removeFromCart: (productId: string) => void
-  updateQuantity: (productId: string, quantity: number) => void
+  // removeFromCart: (productId: string) => void
+  // updateQuantity: (productId: string, quantity: number) => void
+
+  removeFromCart: (productId: string, variantUnit: string) => void
+updateQuantity: (productId: string, variantUnit: string, quantity: number) => void
   clearCart: () => void
   cartTotal: number
   cartCount: number
@@ -71,19 +74,51 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     })
   }
 
-  const removeFromCart = (productId: string) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== productId))
+  // const removeFromCart = (productId: string) => {
+  //   setCartItems((prev) => prev.filter((item) => item.id !== productId))
+  // }
+
+  // const updateQuantity = (productId: string, quantity: number) => {
+  //   if (quantity <= 0) {
+  //     removeFromCart(productId)
+  //     return
+  //   }
+  //   setCartItems((prev) =>
+  //     prev.map((item) => (item.id === productId ? { ...item, cartQuantity: quantity } : item))
+  //   )
+  // }
+
+  const removeFromCart = (productId: string, variantUnit: string) => {
+  setCartItems((prev) =>
+    prev.filter(
+      (item) =>
+        !(
+          item.id === productId &&
+          (item.selectedVariant?.unit ?? item.variants?.[0]?.unit ?? '') === variantUnit
+        )
+    )
+  )
+}
+
+const updateQuantity = (
+  productId: string,
+  variantUnit: string,
+  quantity: number
+) => {
+  if (quantity <= 0) {
+    removeFromCart(productId, variantUnit)
+    return
   }
 
-  const updateQuantity = (productId: string, quantity: number) => {
-    if (quantity <= 0) {
-      removeFromCart(productId)
-      return
-    }
-    setCartItems((prev) =>
-      prev.map((item) => (item.id === productId ? { ...item, cartQuantity: quantity } : item))
+  setCartItems((prev) =>
+    prev.map((item) =>
+      item.id === productId &&
+      (item.selectedVariant?.unit ?? item.variants?.[0]?.unit ?? '') === variantUnit
+        ? { ...item, cartQuantity: quantity }
+        : item
     )
-  }
+  )
+}
 
   const clearCart = () => {
     setCartItems([])
