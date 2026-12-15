@@ -137,8 +137,9 @@ export const products: Product[] = [
     description: 'Traditional deepam oil blend specially prepared for lighting lamps during पूजा and spiritual rituals.',
     
       variants: [
-    { unit: '1L', price: 200 },
-    { unit: '500ML', price: 100 },
+    { unit: '1L', price: 180 },
+    { unit: '500ML', price: 90 },
+    { unit: '200ML', price: 50 },
   ],
 
     image: '/images/woodpressed-oils/deepam-oil.png',
@@ -173,9 +174,9 @@ export const products: Product[] = [
     description: 'Pure cold-extracted sunflower oil with natural nutrients retained. Ideal for healthy everyday cooking.',
    
       variants: [
-    { unit: '1L', price: 400 },
-     { unit: '5L', price: 1450 },
-    { unit: '500ML', price: 200 },
+    { unit: '1L', price: 350 },
+     { unit: '5L', price: 1750 },
+    { unit: '500ML', price: 180 },
     { unit: '200ML', price: 100 },
   ],
 
@@ -193,10 +194,10 @@ export const products: Product[] = [
     description: 'Pure cold-pressed coconut oil made from fresh coconuts without refining or chemicals. Retains natural aroma and nutrients.',
     
       variants: [
-    { unit: '1L', price: 300 },
+    { unit: '1L', price: 600 },
     { unit: '5L', price: 2950 },
-    { unit: '500ML', price: 170 },
-    { unit: '200ML', price: 85 },
+    { unit: '500ML', price: 320 },
+    { unit: '200ML', price: 150 },
   ],
 
     image: '/images/woodpressed-oils/coconut-oil.png',
@@ -271,8 +272,9 @@ export const products: Product[] = [
     description: 'Pure cow ghee made from grass-fed A2 cows. Traditionally clarified with no additives.',
    
       variants: [
-    { unit: '500ML', price: 620 },
-    { unit: '250ML', price: 320 },
+     { unit: '1 kg', price: 1200 },    
+    { unit: '500 gm', price: 620 },
+    { unit: '250 gm', price: 320 },
   ],
 
     image: '/images/ghee/organic-ghee.png',
@@ -290,8 +292,9 @@ export const products: Product[] = [
     description: 'Pure buffalo ghee made from grass-fed A2 buffalo. Traditionally clarified with no additives.',
  
       variants: [
-    { unit: '500ML', price: 520 },
-    { unit: '250ML', price: 270 },
+     { unit: '1 kg', price: 1100 },    
+    { unit: '500 gm', price: 560 },
+    { unit: '250 gm', price: 270 },
   ],
 
     image: '/images/ghee/buffalo-ghee.png',
@@ -309,8 +312,8 @@ export const products: Product[] = [
     description: 'Pure cow Butter, traditionally made. Superior to regular butter for better digestion.',
 
       variants: [
-    { unit: '500ML', price: 500 },
-    { unit: '250ML', price: 260 },
+    { unit: '1 kg', price: 1050 },
+    { unit: '500 gm', price: 550 },
   ],
 
     image: '/images/butter/cow-butter.png',
@@ -326,8 +329,8 @@ export const products: Product[] = [
     description: 'Pure buffalo Butter, traditionally made. Superior to regular butter for better digestion.',
   
       variants: [
-    { unit: '500ML', price: 390 },
-    { unit: '250ML', price: 200 },
+    { unit: '1 kg', price: 800 },
+    { unit: '500 gm', price: 400 },
   ],
 
     image: '/images/butter/buffalo-butter.png',
