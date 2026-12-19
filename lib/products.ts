@@ -292,7 +292,7 @@ export const products: Product[] = [
     description: 'Pure buffalo ghee made from grass-fed A2 buffalo. Traditionally clarified with no additives.',
  
       variants: [
-     { unit: '1 kg', price: 1100 },    
+    { unit: '1 kg', price: 1100 },    
     { unit: '500 gm', price: 560 },
     { unit: '250 gm', price: 270 },
   ],
@@ -340,6 +340,7 @@ export const products: Product[] = [
     inStock: true,
     benefits: ['A2 Milk', 'Digestive Health', 'Energy Booster'],
   },
+  
   // Honey
   {
     id: '18',
