@@ -137,7 +137,7 @@ export const products: Product[] = [
     description: 'Traditional deepam oil blend specially prepared for lighting lamps during पूजा and spiritual rituals.',
     
       variants: [
-    { unit: '1L', price: 180 },
+    { unit: '1L', price: 200 },
     { unit: '500ML', price: 90 },
     { unit: '200ML', price: 50 },
   ],
@@ -174,9 +174,9 @@ export const products: Product[] = [
     description: 'Pure cold-extracted sunflower oil with natural nutrients retained. Ideal for healthy everyday cooking.',
    
       variants: [
-    { unit: '1L', price: 350 },
-     { unit: '5L', price: 1750 },
-    { unit: '500ML', price: 180 },
+    { unit: '1L', price: 400 },
+    { unit: '5L', price: 2000 },
+    { unit: '500ML', price: 200 },
     { unit: '200ML', price: 100 },
   ],
 
@@ -190,14 +190,13 @@ export const products: Product[] = [
 
     {
     id: '10',
-    name: 'Coconut Oil',
+    name: 'Coconut Hair Oil',
     description: 'Pure cold-pressed coconut oil made from fresh coconuts without refining or chemicals. Retains natural aroma and nutrients.',
     
       variants: [
-    { unit: '1L', price: 600 },
-    { unit: '5L', price: 2950 },
-    { unit: '500ML', price: 320 },
-    { unit: '200ML', price: 150 },
+    { unit: '1L', price: 300 },
+    { unit: '500ML', price: 170 },
+    { unit: '200ML', price: 100 },
   ],
 
     image: '/images/woodpressed-oils/coconut-oil.png',
@@ -361,8 +360,31 @@ export const products: Product[] = [
     certification: 'Organic Certified',
   },
 
-  {
+    {
     id: '19',
+    name: 'Forest Raw Honey',
+    description: 'Naturally sourced forest honey with a rich golden colour, authentic taste, and natural sweetness. A delicious choice for everyday use.',
+    
+    variants: [
+    { unit: '1kg', price: 1500 },
+  ],
+
+    image: '/images/categories/image.png',
+    category: 'honey',
+    rating: 4.8,
+    reviewCount: 341,
+    inStock: true,
+    benefits: [
+    'Naturally Sourced',
+    'Rich Natural Sweetness',
+    'Authentic Forest Honey',
+    'No Added Sweeteners'
+  ],
+    certification: 'Organic Certified',
+  },
+
+  {
+    id: '20',
     name: 'Jaggery - Organic',
     description: 'Organically processed natural jaggery packed with minerals. A healthy alternative to refined sugar for daily consumption.',
   
@@ -379,7 +401,7 @@ export const products: Product[] = [
     benefits: ['Natural Sweetener', 'Iron Rich', 'Energy', 'Digestive Health'],
   },
   {
-    id: '20',
+    id: '21',
     name: 'Natural Jaggery Powder- Organic',
     description: 'Organically processed natural jaggery powder packed with minerals. A healthy alternative to refined sugar for daily consumption.',
   
@@ -397,7 +419,7 @@ export const products: Product[] = [
   },
 
     {
-    id: '21',
+    id: '22',
     name: 'Malnad Semi-Solid Jaggery - Organic',
     description: 'Organically processed natural jaggery packed with minerals. A healthy alternative to refined sugar for daily consumption.',
    
@@ -415,13 +437,13 @@ export const products: Product[] = [
   },
 
   {
-    id: '22',
+    id: '23',
     name: 'Groundnut',
     description: 'Premium quality raw groundnuts rich in protein and healthy fats. Ideal for cooking, snacking, and oil extraction.',
     
       variants: [
-    { unit: '1kg', price: 80 },
-    { unit: '500gm', price: 40  },
+    { unit: '1kg', price: 160 },
+    { unit: '500gm', price: 80  },
   ],
 
     image: '/images/healthy-foods/groundnut.png',
@@ -434,7 +456,7 @@ export const products: Product[] = [
   },
 
   {
-    id: '23',
+    id: '24',
     name: 'Coconut',
     description: 'Fresh whole coconuts with natural goodness. Rich in nutrients, perfect for cooking, oil extraction, and daily use.',
     
@@ -454,7 +476,7 @@ export const products: Product[] = [
   },
 
   {
-    id: '24',
+    id: '25',
     name: 'Turmeric Powder - Organic',
     description: 'Pure organic turmeric powder with high curcumin content. Anti-inflammatory superfood.',
    
@@ -471,7 +493,7 @@ export const products: Product[] = [
     certification: 'Organic Certified',
   },
     {
-    id: '25',
+    id: '26',
     name: 'Pink Rock Salt',
     description:   'Naturally sourced Pink Rock Salt rich in essential minerals. Unrefined, chemical-free, and perfect for healthy everyday cooking.',
    
@@ -489,12 +511,11 @@ export const products: Product[] = [
     certification: 'Organic Certified',
   },
  {
-  id: '26',
+  id: '27',
   name: 'Badam',
   description: 'Premium-quality almonds with a naturally crunchy texture and mild, nutty flavour. A nutritious dry fruit packed with healthy fats, plant-based protein, and essential nutrients.',
   variants: [
-    { unit: '1L', price: 5000 },
-    { unit: '500ML', price: 2500 },
+    { unit: '1 kg', price: 1100 },
   ],
   image: '/images/dry-fruits/badam.png',
   category: 'dry-fruits',
@@ -511,7 +532,7 @@ export const products: Product[] = [
 },
 
 {
-  id: '27',
+  id: '28',
   name: 'Pista',
   description: 'Delicious pistachios with a distinctive nutty flavour and satisfying crunch. Rich in plant-based protein, dietary fibre, healthy fats, and essential vitamins and minerals.',
   variants: [
@@ -533,12 +554,11 @@ export const products: Product[] = [
 },
 
 {
-  id: '28',
+  id: '29',
   name: 'Cashew',
   description: 'Premium cashews with a naturally creamy texture and rich, buttery flavour. They provide plant-based protein, healthy fats, and important minerals for everyday nutrition.',
   variants: [
-    { unit: '1kg', price: 1000 },
-    { unit: '500gm', price: 500 },
+    { unit: '1 kg', price: 1200 },
   ],
   image: '/images/dry-fruits/cashew.png',
   category: 'dry-fruits',
@@ -555,12 +575,11 @@ export const products: Product[] = [
 },
 
 {
-  id: '29',
-  name: 'raisins',
+  id: '30',
+  name: 'resins',
   description: 'Naturally sweet dried grapes, also known as raisins, with a soft, chewy texture. A delicious snack that provides natural energy, dietary fibre, and essential minerals.',
   variants: [
-    { unit: '1kg', price: 400 },
-    { unit: '500gm', price: 200 },
+    { unit: '1kg', price: 600 },
   ],
   image: '/images/dry-fruits/grapes.png',
   category: 'dry-fruits',
@@ -577,7 +596,7 @@ export const products: Product[] = [
 },
 
 {
-  id: '30',
+  id: '31',
   name: 'walnut',
   description: 'Premium walnuts with a rich, earthy flavour and delicate crunch. They are especially valued for their plant-based omega-3 ALA, along with healthy fats, fibre, and essential nutrients.',
   variants: [
@@ -599,7 +618,7 @@ export const products: Product[] = [
 },
 
 {
-  id: '31',
+  id: '32',
   name: 'dry-dates',
   description: 'Naturally sweet dry dates with a rich flavour and satisfying chewy texture. They provide natural energy, dietary fibre, potassium, and other essential minerals.',
   variants: [
@@ -621,7 +640,7 @@ export const products: Product[] = [
 },
 
 {
-  id: '32',
+  id: '33',
   name: 'anjura',
   description: 'Naturally sweet dried figs with a unique, chewy texture and delicate flavour. A wholesome dry fruit that offers dietary fibre, natural sweetness, and essential minerals.',
   variants: [
